@@ -1,0 +1,47 @@
+name = "Kane2017"
+version = "0.1.0"
+keywords = ["math", "phylogenetics"]
+description = "A Lean 4 formalization of Kane, Tao 2017, A Bound on Partitioning Clusters"
+defaultTargets = ["Kane2017", "Palomar"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+# The root of the collection: the shared library of phylogenetics.
+[[require]]
+name = "Phylogenetics"
+git = "https://github.com/formal-phylogenetics/lean4-phylogenetics"
+rev = "3fcabfd7d191990dda268b0b3968d945b65eb59a"
+
+# The hub of this paper: Species tree estimation.
+[[require]]
+name = "PhyloSpeciesTree"
+git = "https://github.com/formal-phylogenetics/lean4-phylo-species-tree"
+rev = "c32a1e4224166fe645dc0f034291169ad5df224b"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+# Every module of the project is in Kane2017/, but its Challenge and its Solution, which are in
+# palomar/ (lean4-phylogenetics, docs/CONVENTIONS.md, Sections 2 and 3). Lake fails on a glob whose
+# directory, or a root whose file, does not exist.
+
+# The paper's library, in the namespace Kane2017: general mathematics in Kane2017/Basic/, the
+# results the paper cites in Kane2017/External/, the definitions of the Challenge in
+# Kane2017/Defs.lean, and the paper's sections.
+[[lean_lib]]
+name = "Kane2017"
+globs = ["Kane2017.+"]
+
+# The paper's Challenge and Solution, the modules Kane2017.Challenge and Kane2017.Solution of
+# the source directory palomar/ (Comparator: palomar/Kane2017/comparator.json). Declared last:
+# Lake gives a module to the last library whose patterns match it, and the glob above matches
+# these names when the paper's name is the root.
+[[lean_lib]]
+name = "Palomar"
+srcDir = "palomar"
+roots = ["Kane2017.Challenge", "Kane2017.Solution"]
