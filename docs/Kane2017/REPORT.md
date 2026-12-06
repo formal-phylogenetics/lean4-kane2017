@@ -282,8 +282,8 @@ they prove or claim something about the paper's results or questions.
   (2023) 127510, <https://doi.org/10.1016/j.jmaa.2023.127510>: that inequality for every `k`, so the
   bound on `k`-additive energies for every `k`; for `k = 2` the inequality is Lemma 8.
 - X. Shao, *Additive energies of subsets of discrete cubes*, Proc. Roy. Soc. Edinburgh A 156,
-  944–965 (published online 2024), <https://doi.org/10.1017/prm.2024.126>, arXiv:2407.06944: the best exponents for subsets of
-  `{0, …, n-1}^d`, of which Theorem 7 gives the case `n = 2`.
+  944–965 (published online 2024), <https://doi.org/10.1017/prm.2024.126>, arXiv:2407.06944: bounds on the
+  best exponent `t_n` of the additive energy for subsets of `{0, …, n-1}^d`; Theorem 7 gives `t_2 = log₂ 6`.
 - A. Beker, T. Crmarić, V. Kovač, *Sharp estimates for Gowers norms on discrete cubes*, Proc. Roy. Soc.
   Edinburgh A (2025), <https://doi.org/10.1017/prm.2025.10015>: a family of sharp bounds containing
   Theorem 7.
