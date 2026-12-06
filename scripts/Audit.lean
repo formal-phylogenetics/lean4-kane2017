@@ -8,7 +8,8 @@ public meta import Lean.DocString
 -- Challenge, which holds a copy of the paper's definitions under the library's names. Generate the
 -- lines with
 --   { find Kane2017 -name '*.lean'; cd palomar && find . -name Solution.lean; } |
---     sed 's#^\./##; s/\.lean$//; s#/#.#g; s/^/import all Kane2017.Defs
+--     sed 's#^\./##; s/\.lean$//; s#/#.#g; s/^/import all Kane2017.Basic.Numerics
+import all Kane2017.Defs
 import all Kane2017.External.Young.Young
 import all Kane2017.Section1.Clusters
 import all Kane2017.Section1.Convolution
