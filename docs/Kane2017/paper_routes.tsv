@@ -77,7 +77,7 @@ rem:k:d2vdu2:formula	claim	0
 rem:k:two	claim	1	rem:k:d2vdu2
 rem:k:zero	claim	1
 rem:k:localmin	claim	1	rem:k:p
-rem:k:pos	claim	1	rem:k:localmin,rem:k:two
+rem:k:pos	claim	1	rem:k:localmin,rem:k:two,rem:k:system,rem:k:zero
 energy:p	claim	0
 energy:triv	claim	1
 energy:group	claim	0

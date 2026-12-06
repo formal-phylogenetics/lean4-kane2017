@@ -12,3 +12,9 @@ rem:k:tensor	-prop:tensor	Proposition 5's argument written out for k functions; 
 rem:k:n1	+rem:k:p	Only p_k > 0 is used, to normalize the norms.
 rem:k:sets	-main:finite	The reduction to finite sets for a union of k - 1 sets (sets_reduce_partition_iff and the other sets_reduce lemmas): main:finite's construction, for k - 1 parts.
 rem:k:sets	-rem:k	The bound for the indicator functions is taken on the subsets of a finite set (the library's convK), before its transfer to the paper's cube, which is rem:k.
+*	+rem:k:p	Remark 6 uses 1 < p_k < 2 throughout ("since 1 < p < 2"), and p_k < p_{k-1} in the induction on k.
+rem:k:onedim	-rem:k:dvdu	The convexity of v(u) is used as the strict concavity of its inverse u(v) (rem:k:d2vdu2), which needs no derivative of v; dv/du (rem:k:dvdu) is proved on its own.
+rem:k:onedim	+bcp:cs	The induction on k starts at k = 2, where p_2 = 2 and the inequality is the Cauchy-Schwarz inequality of (5).
+rem:k:rewrite	-abc:rewrite	"By repeating the above arguments": the rewriting for k = 3 is stated for three variables and p; it is written again for k variables and p_k.
+rem:k:crit	-xyo	"By repeating the above arguments": (8) is stated for three variables; the k-variable version is written again.
+rem:k:twovalues	-phi:shape	"As before": the shape of x + x^{1-p} is stated for p = p_3; it is written again for p_k.
