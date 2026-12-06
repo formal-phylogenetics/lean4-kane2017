@@ -125,7 +125,7 @@ private theorem en_snoc_add {n : ℕ} (x y : Fin n → ℤ) (a b : ℤ) :
   refine Fin.lastCases ?_ (fun j => ?_) i <;> simp
 
 /-- The count `|{(a₁, a₂, a₃, a₄) ∈ A₁ × A₂ × A₃ × A₄ : a₁ + a₂ = a₃ + a₄}|` as a sum. -/
-private theorem en_solutions4_eq_sum {G : Type*} [AddCommGroup G] [DecidableEq G]
+theorem en_solutions4_eq_sum {G : Type*} [AddCommGroup G] [DecidableEq G]
     (A B C D : Finset G) :
     solutions4 A B C D = ∑ a ∈ A, ∑ b ∈ B, ∑ c ∈ C, ∑ d ∈ D, if a + b = c + d then 1 else 0 := by
   rw [solutions4, card_filter]
