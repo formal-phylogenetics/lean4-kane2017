@@ -101,7 +101,8 @@ theorem remark3_trivial {n : ℕ} (X : Finset (Finset (Fin n))) :
   have hY := remark3 ((fun x => if x ∈ X then (1 : ℝ) else 0) ∘ cubeEquiv n)
     ((fun y => if y ∈ X then (1 : ℝ) else 0) ∘ cubeEquiv n)
     ((fun z => if zᶜ ∈ X then (1 : ℝ) else 0) ∘ cubeEquiv n)
-  simp only [conv_cube, lpNorm_cube, Function.comp_assoc, Equiv.self_comp_symm, Function.comp_id] at hY
+  simp only [conv_cube, lpNorm_cube, Function.comp_assoc, Equiv.self_comp_symm,
+    Function.comp_id] at hY
   have hq : (0 : ℝ) < 3 / 2 := by norm_num
   rw [conv_indicator, (sets_lpNorm_indicator hq X).1, (sets_lpNorm_indicator hq X).2] at hY
   have h3 : (#X : ℝ) ^ (3 / (3 / 2 : ℝ)) = ((#X : ℝ) ^ (1 / (3 / 2 : ℝ))) ^ (3 : ℕ) := by

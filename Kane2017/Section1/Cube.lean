@@ -52,7 +52,8 @@ theorem toInt_add_eq_ones_iff {n : ℕ} (x y z : Kane2017Challenge.Cube n) :
     decide
   rw [funext_iff]
   simp only [Pi.add_apply, Kane2017Challenge.toInt, Kane2017Challenge.ones, key, disjoint_left,
-    supp, mem_filter, mem_univ, true_and, eq_univ_iff_forall, mem_union, forall_and, not_and, or_assoc]
+    supp, mem_filter, mem_univ, true_and, eq_univ_iff_forall, mem_union, forall_and, not_and,
+    or_assoc]
 
 /-- The convolution at `1ⁿ`, carried by `supp`. -/
 theorem conv_cube {n : ℕ} (f g h : Kane2017Challenge.Cube n → ℝ) :

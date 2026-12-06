@@ -185,7 +185,8 @@ theorem sharp_asymptotics :
     fun k m hk hm => by
       push_cast
       exact Real.log_mul (Nat.cast_ne_zero.2 (by omega)) (Nat.cast_ne_zero.2 (by omega))
-  have hfac : ∀ n : ℕ, (n.factorial : ℝ) ≠ 0 := fun n => Nat.cast_ne_zero.2 (Nat.factorial_ne_zero n)
+  have hfac : ∀ n : ℕ, (n.factorial : ℝ) ≠ 0 := fun n =>
+    Nat.cast_ne_zero.2 (Nat.factorial_ne_zero n)
   refine ⟨?_, ?_⟩
   · -- the left-hand side of (1) is `(3m)!/(m!)³`: `exp(3m(log 3 + o(1)))`
     have h := ((hεk 3 (by norm_num)).sub (hεk 1 le_rfl)).const_add (Real.log 3)
@@ -201,7 +202,8 @@ theorem sharp_asymptotics :
     field_simp
     ring
   · -- `|X| = 2 (3m)!/(m!(2m)!)`: `exp(m(log(27/4) + o(1)))`
-    have hl : Real.log (27 / 4) / 3 = 0 + (Real.log 3 - 2 / 3 * Real.log 2) + 0 - 0 / 3 - 2 / 3 * 0 := by
+    have hl : Real.log (27 / 4) / 3 =
+        0 + (Real.log 3 - 2 / 3 * Real.log 2) + 0 - 0 / 3 - 2 / 3 * 0 := by
       rw [show (27 / 4 : ℝ) = 3 ^ 3 / 2 ^ 2 by norm_num, Real.log_div (by norm_num) (by norm_num),
         Real.log_pow, Real.log_pow]
       push_cast
