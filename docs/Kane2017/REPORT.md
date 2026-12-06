@@ -304,8 +304,8 @@ they prove or claim something about the paper's results or questions.
 ### Formalizations
 
 Kane and Tao's Theorems 1 and 2, inequality (4) (by an entropy argument) and the sharpness of
-Theorem 1 (by binomial bounds) were formalized in lean4-astral-iii, and Theorem 1 in lean4-tob-qmc,
-both of the collection; this formalization started from lean4-astral-iii's modules. No other
+Theorem 1 (by binomial bounds) were formalized in lean4-astral-iii (at its commit `cbf7652b`), and Theorem 1
+in lean4-tob-qmc (at its commit `16fd18e`, by an argument of its own), both of the collection; this formalization started from lean4-astral-iii's modules. No other
 formalization was found.
 
 ## 11. What's next

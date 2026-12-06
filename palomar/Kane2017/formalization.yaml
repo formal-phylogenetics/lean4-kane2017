@@ -62,10 +62,10 @@ sources:
 related_formalizations:
   - id: "https://github.com/formal-phylogenetics/lean4-astral-iii"
     relationship: "other"
-    note: "The formalization of ASTRAL-III, which proved Kane and Tao's Theorems 1 and 2 for finite sets, inequality (4) by an entropy argument and the sharpness of Theorem 1 by binomial bounds; this formalization started from those modules (imported, then reorganized), proves the paper's own arguments, and keeps those two arguments as theorems of their own."
+    note: "The formalization of ASTRAL-III, which at commit cbf7652b proved Kane and Tao's Theorems 1 and 2 for finite sets, inequality (4) by an entropy argument and the sharpness of Theorem 1 by binomial bounds; this formalization started from those modules (imported, then reorganized), proves the paper's own arguments, and keeps those two arguments as theorems of their own."
   - id: "https://github.com/formal-phylogenetics/lean4-tob-qmc"
     relationship: "independent"
-    note: "Proves Kane and Tao's Theorem 1 for finite sets by an argument of its own; not consulted."
+    note: "At commit 16fd18e, it proved Kane and Tao's Theorem 1 for finite sets by an argument of its own; not consulted."
   - id: "https://github.com/formal-phylogenetics/lean4-phylogenetics"
     relationship: "builds-on"
     note: "The collection's root library, which every repository of the collection requires; this formalization uses nothing from it."
