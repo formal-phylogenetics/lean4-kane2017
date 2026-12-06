@@ -271,7 +271,10 @@ theorem elem_bracket_neg {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) :
     mul_le_mul_of_nonneg_left hxp (by linarith)
   nlinarith
 
-/-- (`elem:concave`) `L` is strictly concave on `[0, 1]`. -/
+/-- (`elem:concave`) `L` is strictly concave on `[0, 1]`.
+
+Departure from the paper: the sign of the bracket of `L''` comes from `elem_bracket_neg`, since the
+paper's bound `(2p-2)x^{p/2} ≤ (2p-2)x ≤ px` is false (`elem_step_false`). -/
 theorem elemL_strictConcaveOn : StrictConcaveOn ℝ (Set.Icc 0 1) elemL := by
   have hp2 := el_two_lt_pE
   -- `L` is continuous on `[0, 1]`, and `L'' < 0` on the interior `(0, 1)`
