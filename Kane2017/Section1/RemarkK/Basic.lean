@@ -40,20 +40,181 @@ def pK (k : ℕ) : ℝ := Kane2017Challenge.pK k
 
 /-- `p_3 = p`. -/
 theorem pK_three : pK 3 = p := by
-  sorry
+  unfold pK Kane2017Challenge.pK p
+  norm_num
 
 /-- `p_2 = 2`. -/
 theorem pK_two : pK 2 = 2 := by
-  sorry
+  unfold pK Kane2017Challenge.pK
+  norm_num
+  rw [show (4 : ℝ) = 2 ^ (2 : ℝ) by norm_num, Real.logb_rpow (by norm_num) (by norm_num)]
+
+/-- The definition of `p_k`: `p_k log k = k log k - (k - 1) log(k - 1)`. -/
+theorem rk_pK_mul_log {k : ℕ} (hk : 2 ≤ k) :
+    pK k * log k = k * log k - ((k : ℝ) - 1) * log ((k : ℝ) - 1) := by
+  have hk1 : (1 : ℝ) < k := by exact_mod_cast hk
+  have hk0 : (0 : ℝ) < (k : ℝ) - 1 := by linarith
+  have hlog : 0 < log (k : ℝ) := log_pos hk1
+  unfold pK Kane2017Challenge.pK
+  rw [Real.logb, div_mul_cancel₀ _ hlog.ne', log_div (by positivity) (by positivity), log_pow,
+    log_pow]
+  push_cast [Nat.cast_sub (by omega : 1 ≤ k)]
+  ring
+
+/-- `2/(2t+1) ≤ log((t+1)/t) ≤ 2/(2t+1) + 1/(2t(t+1)(2t+1))` for `t > 0`: the first terms of the
+series of `log((1 + x)/(1 - x))` at `x = 1/(2t+1)`. -/
+private lemma rk_log_succ_div {t : ℝ} (ht : 0 < t) :
+    2 / (2 * t + 1) ≤ log ((t + 1) / t) ∧
+      log ((t + 1) / t) ≤ 2 / (2 * t + 1) + 1 / (2 * t * (t + 1) * (2 * t + 1)) := by
+  have hx0 : (0 : ℝ) ≤ 1 / (2 * t + 1) := by positivity
+  have hx1 : 1 / (2 * t + 1) < (1 : ℝ) := by rw [div_lt_one (by positivity)]; linarith
+  have hq : (1 + 1 / (2 * t + 1)) / (1 - 1 / (2 * t + 1)) = (t + 1) / t := by
+    field_simp; ring
+  have h1 := Real.sum_range_le_log_div hx0 hx1 1
+  have h2 := Real.log_div_le_sum_range_add hx0 hx1 1
+  rw [hq] at h1 h2
+  simp only [Finset.sum_range_one] at h1 h2
+  norm_num at h1 h2
+  have h3 : 2 / (2 * t + 1) = 2 * (2 * t + 1)⁻¹ := by field_simp
+  constructor
+  · linarith
+  · have h5 : 1 - ((2 * t + 1) ^ 2)⁻¹ = (4 * t * (t + 1)) / ((2 * t + 1) ^ 2) := by
+      field_simp; ring
+    have : ((2 * t + 1) ^ 3)⁻¹ / (1 - ((2 * t + 1) ^ 2)⁻¹) =
+        1 / (4 * t * (t + 1) * (2 * t + 1)) := by
+      rw [h5]; field_simp
+    rw [this] at h2
+    have h4 : 1 / (2 * t * (t + 1) * (2 * t + 1)) = 2 * (1 / (4 * t * (t + 1) * (2 * t + 1))) := by
+      field_simp; ring
+    linarith
+
+/-- `p_k` with `t = k - 1`: `p_k log(t + 1) = log(t + 1) + t log((t + 1)/t)`. -/
+private lemma rk_pK_eq {k : ℕ} (hk : 2 ≤ k) :
+    pK k * log ((k : ℝ) - 1 + 1) =
+      log ((k : ℝ) - 1 + 1) + ((k : ℝ) - 1) * log (((k : ℝ) - 1 + 1) / ((k : ℝ) - 1)) := by
+  have hk1 : (1 : ℝ) < k := by exact_mod_cast hk
+  have hk0 : (0 : ℝ) < (k : ℝ) - 1 := by linarith
+  rw [sub_add_cancel, rk_pK_mul_log hk, log_div (by positivity) hk0.ne']
+  ring
 
 /-- `p_k < p_{k-1}` for `k ≥ 3`: the exponent `1/p` grows with `k`, which the induction on `k` of the
-boundary cases uses. -/
+boundary cases uses. With `t = k - 1`, `A = t log((t+1)/t)` and `B = (t-1) log(t/(t-1))`, it says
+`A log t < B log(t + 1)`. -/
 theorem pK_lt_pred {k : ℕ} (hk : 3 ≤ k) : pK k < pK (k - 1) := by
-  sorry
+  set t : ℝ := (k : ℝ) - 1 with ht_def
+  have ht2 : (2 : ℝ) ≤ t := by
+    have : (3 : ℝ) ≤ k := by exact_mod_cast hk
+    linarith
+  have hcast : ((k - 1 : ℕ) : ℝ) = t := by push_cast [Nat.cast_sub (by omega : 1 ≤ k)]; rfl
+  have hP := rk_pK_eq (k := k) (by omega)
+  have hP' := rk_pK_eq (k := k - 1) (by omega)
+  rw [hcast] at hP'
+  rw [← ht_def] at hP
+  rw [show t - 1 + 1 = t by ring] at hP'
+  set L1 := log (t + 1)
+  set L0 := log t
+  set D1 := log ((t + 1) / t)
+  set Dm := log (t / (t - 1))
+  have hL1 : 0 < L1 := log_pos (by linarith)
+  have hL0 : 0 < L0 := log_pos (by linarith)
+  have hL0' : L0 ≤ t - 1 := log_le_sub_one_of_pos (by linarith)
+  obtain ⟨hD1, hD1'⟩ := rk_log_succ_div (t := t) (by linarith)
+  have hDm := (rk_log_succ_div (t := t - 1) (by linarith)).1
+  rw [show t - 1 + 1 = t by ring] at hDm
+  have hL1e : L1 = L0 + D1 := by
+    simp only [L1, L0, D1]; rw [log_div (by linarith) (by linarith)]; ring
+  -- `p_k = (L1 + t D1)/L1`, `p_{k-1} = (L0 + (t-1) Dm)/L0`
+  have hPk : pK k = (L1 + t * D1) / L1 := by rw [eq_div_iff hL1.ne']; exact hP
+  have hPk' : pK (k - 1) = (L0 + (t - 1) * Dm) / L0 := by rw [eq_div_iff hL0.ne']; exact hP'
+  rw [hPk, hPk', div_lt_div_iff₀ hL1 hL0, hL1e]
+  -- `(t-1) Dm (L0 + D1) > t D1 L0`
+  set β₀ := 2 / (2 * (t - 1) + 1)
+  set δ₀ := 2 / (2 * t + 1)
+  set ε₀ := 1 / (2 * t * (t + 1) * (2 * t + 1))
+  have hβ : 0 < β₀ := div_pos (by norm_num) (by linarith)
+  have hδ : 0 < δ₀ := div_pos (by norm_num) (by linarith)
+  have hε : 0 < ε₀ := div_pos (by norm_num) (by positivity)
+  set c := (t - 1) * β₀ - t * (δ₀ + ε₀)
+  have hc : (t - 1) * β₀ * δ₀ + (t - 1) * c > 0 := by
+    simp only [c, β₀, δ₀, ε₀]
+    have ht1 : 0 < t - 1 := by linarith
+    rw [gt_iff_lt, ← sub_pos]
+    field_simp
+    ring_nf
+    nlinarith [mul_pos ht1 ht1, mul_pos (mul_pos ht1 ht1) ht1]
+  have ht1 : 0 < t - 1 := by linarith
+  have hc0 : c < 0 := by
+    have : (t - 1) * β₀ - t * δ₀ < 0 := by
+      simp only [β₀, δ₀]
+      rw [← sub_pos]
+      field_simp
+      ring_nf
+      linarith
+    have : 0 < t * ε₀ := by positivity
+    simp only [c]; linarith
+  have e1 : (t - 1) * β₀ * (L0 + D1) ≤ (t - 1) * Dm * (L0 + D1) := by
+    apply mul_le_mul_of_nonneg_right _ (by linarith)
+    exact mul_le_mul_of_nonneg_left hDm ht1.le
+  have e2 : L0 * c ≤ L0 * ((t - 1) * β₀ - t * D1) := by
+    apply mul_le_mul_of_nonneg_left _ hL0.le
+    simp only [c]; nlinarith
+  have e3 : (t - 1) * c ≤ L0 * c := by nlinarith
+  have e4 : (t - 1) * β₀ * δ₀ ≤ (t - 1) * β₀ * D1 :=
+    mul_le_mul_of_nonneg_left hD1 (by positivity)
+  nlinarith
 
-/-- (`rem:k:p`) For `k ≥ 3`, `1 < p_k < 2` ("since `1 < p < 2`") and `p_k > k/(k-1)`. -/
+/-- (`rem:k:p`) For `k ≥ 3`, `1 < p_k < 2` ("since `1 < p < 2`") and `p_k > k/(k-1)`. With
+`t = k - 1`, `p_k = 1 + t log((t+1)/t)/log(t+1)`, `t log((t+1)/t) ≤ 1 < log 3`, and
+`t² log((t+1)/t) ≥ t - 1/2 > log(t + 1)`. -/
 theorem pK_bounds {k : ℕ} (hk : 3 ≤ k) : 1 < pK k ∧ pK k < 2 ∧ (k : ℝ) / (k - 1) < pK k := by
-  sorry
+  set t : ℝ := (k : ℝ) - 1 with ht_def
+  have ht2 : (2 : ℝ) ≤ t := by
+    have : (3 : ℝ) ≤ k := by exact_mod_cast hk
+    linarith
+  have hP := rk_pK_eq (k := k) (by omega)
+  rw [← ht_def] at hP
+  have hk' : (k : ℝ) = t + 1 := by rw [ht_def]; ring
+  rw [hk']
+  set L1 := log (t + 1)
+  set D1 := log ((t + 1) / t)
+  have hL3 : log 3 ≤ L1 := log_le_log (by norm_num) (by linarith)
+  have h3 := Real.log_three_gt_d9
+  have h3' := Real.log_three_lt_d9
+  have hL1 : 0 < L1 := by linarith
+  obtain ⟨hD1, -⟩ := rk_log_succ_div (t := t) (by linarith)
+  have hD1' : D1 ≤ 1 / t := by
+    have := log_le_sub_one_of_pos (x := (t + 1) / t) (by positivity)
+    have e : (t + 1) / t - 1 = 1 / t := by field_simp; ring
+    linarith
+  have hPk : pK k = (L1 + t * D1) / L1 := by rw [eq_div_iff hL1.ne']; exact hP
+  have htD : t * D1 ≤ 1 := by
+    calc t * D1 ≤ t * (1 / t) := mul_le_mul_of_nonneg_left hD1' (by linarith)
+      _ = 1 := by field_simp
+  have hδ : 0 < 2 / (2 * t + 1) := div_pos (by norm_num) (by linarith)
+  have htD0 : 0 < t * D1 := mul_pos (by linarith) (by linarith)
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hPk, lt_div_iff₀ hL1]; linarith
+  · rw [hPk, div_lt_iff₀ hL1]; linarith
+  · rw [hPk, div_lt_div_iff₀ (by linarith) hL1]
+    -- `L1 < t² D1`: `t² D1 ≥ 2t²/(2t+1) ≥ t - 1/2 > log 3 + (t - 2)/3 ≥ L1`
+    have e1 : t - 1 / 2 ≤ t * t * D1 := by
+      have : t * t * (2 / (2 * t + 1)) ≤ t * t * D1 :=
+        mul_le_mul_of_nonneg_left hD1 (by positivity)
+      have e : t * t * (2 / (2 * t + 1)) - (t - 1 / 2) = 1 / (2 * (2 * t + 1)) := by
+        field_simp; ring
+      have : 0 < 1 / (2 * (2 * t + 1)) := by positivity
+      linarith
+    have e2 : L1 ≤ log 3 + (t - 2) / 3 := by
+      have := log_le_sub_one_of_pos (x := (t + 1) / 3) (by positivity)
+      rw [log_div (by linarith) (by norm_num)] at this
+      linarith
+    nlinarith
+
+/-- `1 < p_k` for `k ≥ 2`. -/
+theorem rk_one_lt_pK {k : ℕ} (hk : 2 ≤ k) : 1 < pK k := by
+  rcases (show k = 2 ∨ 3 ≤ k by omega) with rfl | hk3
+  · rw [pK_two]; norm_num
+  · exact (pK_bounds hk3).1
 
 open Classical in
 /-- The `k`-fold convolution at `1` on `{0,1}^ι`, read as the subsets of `ι`: the sum over the tuples
