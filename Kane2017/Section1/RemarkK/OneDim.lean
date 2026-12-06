@@ -462,7 +462,7 @@ theorem uCurve_not_concave : ¬ ConcaveOn ℝ (Set.Ioi 0) (uCurve 4 2 2) := by
   push_cast at this
   nlinarith
 
-/-- **The second-order condition**, a step that the proof adds to the sketch: at a local minimum of `F` in `(0, ∞)ᵏ`, a
+/-- **The second-order condition**, a step that the proof adds to the sketch: at a local minimum of `F`, a
 value above `(p-1)^{1/p}`, where `f'' < 0`, is taken by one coordinate at most; so at a minimum with
 two values, `b = 1`. -/
 theorem critK_one_large {k : ℕ} (hk : 3 ≤ k) (x : Fin k → ℝ)

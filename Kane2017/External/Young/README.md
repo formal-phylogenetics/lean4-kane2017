@@ -15,7 +15,7 @@ form with counting measure and the exponents `3/2, 3/2, 3/2` (`1/q + 1/r + 1/s =
 
 Remark 3: "Young's convolution inequality establishes (3) with `p` replaced by `3/2` (or any exponent
 less than `3/2`). This corresponds to the trivial bound (2)." The cube `{0,1}ⁿ` sits in `ℤⁿ`
-(`Kane2017Challenge.toInt`), and the remark is [`Kane2017.remark3`](../../Section1/Remark3.lean).
+([`Kane2017Challenge.toInt`](../../../palomar/Kane2017/Challenge.lean#L74)), and the remark is [`Kane2017.remark3`](../../Section1/Remark3.lean).
 
 ## The proof
 
