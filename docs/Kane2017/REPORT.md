@@ -32,10 +32,10 @@ Status of the formalization:
 
 | Kind | Findings |
 | --- | --- |
-| Errors | E3: the monotonicity of `x ↦ x + x^{1-p}` is stated backwards (conclusion holds). E4: `1 + (u/2)^{1/(p-1)}` is `1`, not `0`, at `u = 0`. E6: Remark 6's formula for `d²v/du²` is wrong for every `b`, and `v(u)` is not convex for `b ≥ 2`, so the sketch's count of critical points fails for `k ≥ 4`. E8: "`(2p-2)x ≤ px`" in the proof of Lemma 8 is false for every `x > 0` (the concavity it serves holds). |
-| Gaps | E1: the reduction of Theorem 2 to `n = 1` assumes `f, g, h ≥ 0` with non-zero norms. E2: near `(0, 1, 1)` the "expression" of the left side of (4) is only an upper bound. E4: the facts listed for (9) do not give its second solution. E5: Remark 6 states the interior region in the wrong variables. E7: Remark 6 uses `p_k ≤ p_{k-1}` and `p_k > k/(k-1)` without proof. |
+| Errors | E2: near `(0, 1, 1)`, the "expression" of the left side of (4) is an upper bound, not an equality (argument unaffected). E3: the monotonicity of `x ↦ x + x^{1-p}` is stated backwards (conclusion holds). E4: `1 + (u/2)^{1/(p-1)}` is `1`, not `0`, at `u = 0`; with the printed value, the facts listed for (9) contradict its second solution. E5: Remark 6 states the interior region in the wrong variables (argument unaffected). E6: Remark 6's formula for `d²v/du²` is wrong for every `b`, and `v(u)` is not convex for `b ≥ 2`, so the sketch's count of critical points fails for `k ≥ 4`. E8: "`(2p-2)x ≤ px`" in the proof of Lemma 8 is false for every `x > 0` (the concavity it serves holds). |
+| Gaps | E1: the reduction of Theorem 2 to `n = 1` assumes `f, g, h ≥ 0` with non-zero norms. E4: with the true value at `0`, the facts listed for (9) do not give its second solution. E7: Remark 6 uses `p_k ≤ p_{k-1}` and `p_k > k/(k-1)` without proof. |
 | Missing hypotheses | None. |
-| Redundant hypotheses | `n ≥ 1` in Theorem 2 and Remark 6 (Section 5). |
+| Redundant hypotheses | `n ≥ 1` in Theorem 2 and Remark 6, `n₁, n₂ ≥ 1` in Proposition 5, `k ≥ 3` in Remark 6 (Section 5). |
 | Use of cited results | All correct (Section 2). |
 | Typos | E9. |
 
@@ -105,9 +105,11 @@ than `u` for sufficiently large `u`. As a consequence, the equation (9) has exac
 `u = 2` and one with `u > 2`."
 
 - The value at `u = 0` is `1` ([`Kane2017.gU_two_zero`](../../Kane2017/Section1/OneDimInterior.lean#L387)).
-- With either value, the listed facts do not give a solution `u > 2`: a convex function equal to `u` at
-  `u = 2` and above it far out may stay above it after `2`. The paper reads the second solution off
-  its Figure 2 and computes it, `u = 10.70297…`. The missing fact is the slope of `g - id` at `2`,
+- With the printed value `0`, the listed facts contradict the conclusion: a convex function equal to
+  `u` at `u = 0` and `u = 2` lies on or above `u` for `u ≥ 2`, so there would be no solution `u > 2`.
+- With the true value `1`, the listed facts do not give a solution `u > 2`: `u + (u-2)²/4` is convex,
+  equal to `1` at `0` and to `2` at `2`, and above `u` everywhere else. The paper reads the second
+  solution off its Figure 2 and computes it, `u = 10.70297…`. The missing fact is the slope of `g - id` at `2`,
   `1/(2(p-1)) - 1 < 0` (since `p > 3/2`): `g < id` just after `2`, so a second solution exists, and with
   convexity there are no others. [`Kane2017.up_roots`](../../Kane2017/Section1/OneDimInterior.lean#L446) adds it; the value at `0` is not needed.
 
@@ -139,7 +141,7 @@ and so as before the equation `u = a-1+bv` has at most two solutions."
   second-order condition along `eᵢ - eⱼ` forbids two coordinates above `(p-1)^{1/p}`, where `f'' < 0`, so
   one coordinate is apart from the others ([`Kane2017.critK_one_large`](../../Kane2017/Section1/RemarkK/OneDim.lean#L468)).
 
-### E7. Remark 6, facts about `p_k` (TeX l. 298, 312, 315)
+### E7. Remark 6, facts about `p_k` (TeX l. 298, 313, 315)
 
 The sketch uses three facts about `p_k = log_k(k^k/(k-1)^{k-1})` that it does not prove: `1 < p_k < 2`
 ("since `1 < p < 2`"), `p_k > k/(k-1)` ("which in turn follows from the inequality `p > k/(k-1)`"), and,
@@ -157,23 +159,30 @@ every `x > 0` ([`Kane2017.elem_step_false`](../../Kane2017/Section2/Elementary.l
 
 ### E9. Typos
 
+- TeX l. 136: a full stop is missing after "the left-hand side of (1)".
 - TeX l. 142: "`|S|`" for `|X|`.
 - TeX l. 190: `\|f\|_{\ell^p(\{0,1\}^{n_1+n_2}}` lacks its closing parenthesis (three times).
 - TeX l. 209: the equality cases of (4) list `(0, 1, 1)` twice; the third is `(1, 1, 0)`, as "four
   different locations" (l. 211) confirms. [`Kane2017.inequality4_eq`](../../Kane2017/Section1/OneDimPaper.lean#L125) states the four.
+- TeX l. 240: the bounds of the box (6) carry the exponent `p` where the change of variables gives
+  `1/p`; as printed the claim still holds (the box contains the image of `[ε, 1 - ε]`, and its faces
+  correspond to points outside `[ε, 1 - ε]`), and [[`Kane2017.xOf_mem_six`](../../Kane2017/Section1/OneDimInterior.lean#L135)] states it so.
 - TeX l. 297: "`X × X × X`" for `Xᵏ` in Remark 6's bound on `(A₁, …, A_{k-1}, A)`.
-- TeX l. 371: "`A₀, A₁ ⊂ {0,1}ⁿ`" for `{0,1}^{n-1}`.
+- TeX l. 372: "`A₀, A₁ ⊂ {0,1}ⁿ`" for `{0,1}^{n-1}`.
 - TeX l. 384: "`A₁, A₂, A₃, A₄ ∈ {0,1}ⁿ`" for `⊆`.
 
 ## 4. Missing hypotheses
 
-None: every statement holds as printed.
+None: every statement holds as the paper means it; the three statements with misprints (E9) hold once
+these are read as meant.
 
 ## 5. Redundant hypotheses
 
 | Result | Hypothesis that is not needed | Lean |
 | --- | --- | --- |
 | Theorem 2 | `n ≥ 1` (the case `n = 0` holds: `f * g * h (1⁰) = f g h` at the one point, and the norms are `\|f\|`, `\|g\|`, `\|h\|`) | [`Kane2017.theorem2`](../../Kane2017/Section1/Convolution.lean#L225) holds for every finite set of coordinates; the Challenge keeps `n ≥ 1` |
+| Proposition 5 | `n₁, n₂ ≥ 1` (the splitting holds for empty sets of coordinates) | [[`Kane2017.convEstimate_sum`](../../Kane2017/Section1/Convolution.lean#L167)] holds for any two finite sets of coordinates |
+| Remark 6 | `k ≥ 3`: for `k = 2`, `p₂ = 2` and the bound is the Cauchy-Schwarz inequality | [[`Kane2017.inequalityK`](../../Kane2017/Section1/RemarkK/OneDim.lean#L1344)] and [[`Kane2017.convKEstimate_unit_of`](../../Kane2017/Section1/RemarkK/Conv.lean#L264)] take `k ≥ 2`; the bounds of record keep `k ≥ 3` |
 | Remark 6, the convolution bound | `n ≥ 1`, inherited from Theorem 2 | [`Kane2017.remark6_conv`](../../Kane2017/Section1/RemarkK/Conv.lean#L323) has no such hypothesis |
 
 ## 6. How the formalization reads the paper
@@ -254,7 +263,7 @@ they prove or claim something about the paper's results or questions.
 
 ### Concurrent work
 
-- P. Ivanisvili, *Convolution estimates and the number of disjoint partitions*, Electron. J. Combin.
+- P. Ivanisvili, *Convolution estimates and number of disjoint partitions*, Electron. J. Combin.
   24(2) (2017), #P2.43, <https://doi.org/10.37236/7042>, arXiv:1705.08529 (May 2017). Theorem 1: for
   `n, m ≥ 1` and `f₁, …, f_n : {0,1}^m → ℝ`, `f₁ * ⋯ * f_n(1^m) ≤ ∏ ‖fⱼ‖_{p_n}`, `p_n = log_n(n^n/(n-1)^{n-1})`,
   with the best exponent, and the bound on partitions into `n - 1` parts. This is Remark 6, proved in
@@ -264,22 +273,32 @@ they prove or claim something about the paper's results or questions.
 ### Since the paper
 
 - J. de Dios Pont, R. Greenfeld, P. Ivanisvili, J. Madrid, *Additive energies on discrete cubes*,
-  Discrete Analysis 2023:13, <https://doi.org/10.19086/da.84737>: sharp bounds for higher energies of
-  subsets of `{0,1}ⁿ`, with Theorem 7 as the case `k = 2`; they note that the concavity argument of
-  Lemma 8 fails for their analogue at `k = 7`.
+  Discrete Analysis 2023:13, arXiv:2112.09352: two extensions of Theorem 7 to subsets of `{0,1}ⁿ`, each
+  with Theorem 7 as the case `k = 2`: the `k`-higher energies, with exponent `log₂(2^k + 2)`, for every
+  `k` (Theorem 1), and the `k`-additive energies, with exponent `log₂ C(2k, k)`, for `2 ≤ k ≤ 10`
+  (Theorem 3). For the second they need an inequality of Lemma 8's kind, and show by a graph that the
+  function it involves is no longer concave for `k = 7`.
 - V. Kovač, *On binomial sums, additive energies, and lazy random walks*, J. Math. Anal. Appl. 528
-  (2023) 127510, <https://doi.org/10.1016/j.jmaa.2023.127510>: the inequality behind those bounds for
-  every `k`, with Lemma 8 as the case `k = 2`.
+  (2023) 127510, <https://doi.org/10.1016/j.jmaa.2023.127510>: that inequality for every `k`, so the
+  bound on `k`-additive energies for every `k`; for `k = 2` the inequality is Lemma 8.
+- X. Shao, *Additive energies of subsets of discrete cubes*, Proc. Roy. Soc. Edinburgh A 156,
+  944–965 (published online 2024), <https://doi.org/10.1017/prm.2024.126>, arXiv:2407.06944: the best exponents for subsets of
+  `{0, …, n-1}^d`, of which Theorem 7 gives the case `n = 2`.
 - A. Beker, T. Crmarić, V. Kovač, *Sharp estimates for Gowers norms on discrete cubes*, Proc. Roy. Soc.
   Edinburgh A (2025), <https://doi.org/10.1017/prm.2025.10015>: a family of sharp bounds containing
   Theorem 7.
-- D. Beltran, P. Ivanisvili, J. Madrid, L. Patil, arXiv:2507.06115 (preprint): `‖f * g‖_r ≤
-  ‖f‖_{p_r}‖g‖_{p_r}` on the cube with the best `p_r`; the case `r = 2` extends Remark 9 to two functions.
-- T. Crmarić, V. Kovač, S. Shiraki, arXiv:2507.01359 (preprint): bounds on energies of real order,
-  with Theorem 7 as a case; partly computer-assisted.
+- D. Beltran, P. Ivanisvili, J. Madrid, L. Patil, *Optimal Young's convolution inequality and its
+  reverse form on the hypercube*, arXiv:2507.06115 (preprint): `‖f * g‖_r ≤ ‖f‖_{p_r}‖g‖_{p_r}` on the
+  cube with the best `p_r`, for every `r` (the case `r = 2` is Remark 9's bound), and the exact range of
+  the unequal exponents at `r = 2`.
+- T. Crmarić, V. Kovač, S. Shiraki, *Inequalities in Fourier analysis on binary cubes*,
+  arXiv:2507.01359 (preprint): bounds on additive energies of real order `κ ≥ 1`, with Theorem 7 as the
+  case `κ = 2`; partly computer-assisted.
 - B. Bedert, T.-V. Nakajima, K. Okrasa, S. Živný, *Strong sparsification for 1-in-3-SAT via polynomial
-  Freiman-Ruzsa*, FOCS 2025, <https://doi.org/10.1109/FOCS63196.2025.00129>: the bound on partitions
-  into `n` parts, and its sharpness for sets.
+  Freiman-Ruzsa*, arXiv:2507.17878 (from its third version, January 2026; an extended abstract of part
+  of the work is in FOCS 2025): they use the bound on partitions into `n` parts of Kane and Tao and
+  Ivanisvili (their Corollary 34) to sparsify 1-in-3-SAT, and show that the exponent it gives is
+  optimal (Theorem 35).
 - No erratum, and no answer to Remark 10's questions, was found.
 
 ### Formalizations
@@ -321,6 +340,7 @@ formalization was found.
   `log((1+y)/(1-y))`, with `log 2` and `log 3` to `10^{-17}`; it would fit Mathlib next to
   `Real.log_two_near_10`.
 - [`Kane2017/External/Young/`](../../Kane2017/External/Young) proves Young's inequality for the trilinear form with exponents `3/2` on
-  any abelian group; Mathlib has Young's inequality only in its measure-theoretic form.
+  any abelian group; Mathlib has no convolution form of Young's inequality, only the endpoint case
+  `eNorm_convolution_le` and the inequality `ab ≤ aᵖ/p + b^q/q`.
 - Ivanisvili's proof of Remark 6, and the generalizations of Theorem 7 and Lemma 8 above, are not
   formalized.

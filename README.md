@@ -55,7 +55,7 @@ The theorems marked ✓ are stated in the Challenge
 | --- | --- |
 | E6 | Remark 6's formula for `d²v/du²` is wrong for every `b`, and `v(u)` is not convex for `b ≥ 2`, so the sketch's count of critical points fails for `k ≥ 4`; the remark holds |
 | E8 | In Lemma 8, "`(2p-2)x ≤ px`" is false for every `x > 0`; the concavity it serves holds |
-| E4 | The facts listed for (9) do not give its second solution, and its value at `0` is `1`, not `0` |
+| E4 | The value of `1 + (u/2)^{1/(p-1)}` at `0` is `1`, not `0`; with the printed value the facts listed for (9) contradict its second solution, and with the true value they do not give it |
 | E1 | The reduction of Theorem 2 to `n = 1` assumes `f, g, h ≥ 0` with non-zero norms |
 | E3 | The monotonicity of `x ↦ x + x^{1-p}` is stated backwards |
 
