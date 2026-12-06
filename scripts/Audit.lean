@@ -8,7 +8,30 @@ public meta import Lean.DocString
 -- Challenge, which holds a copy of the paper's definitions under the library's names. Generate the
 -- lines with
 --   { find Kane2017 -name '*.lean'; cd palomar && find . -name Solution.lean; } |
---     sed 's#^\./##; s/\.lean$//; s#/#.#g; s/^/import all /' | sort
+--     sed 's#^\./##; s/\.lean$//; s#/#.#g; s/^/import all Kane2017.Defs
+import all Kane2017.External.Young.Young
+import all Kane2017.Section1.Clusters
+import all Kane2017.Section1.Convolution
+import all Kane2017.Section1.Cube
+import all Kane2017.Section1.Defs
+import all Kane2017.Section1.Entropy
+import all Kane2017.Section1.Exponent
+import all Kane2017.Section1.Numerics
+import all Kane2017.Section1.OneDimBoundary
+import all Kane2017.Section1.OneDimEntropy
+import all Kane2017.Section1.OneDimInterior
+import all Kane2017.Section1.OneDimPaper
+import all Kane2017.Section1.Remark3
+import all Kane2017.Section1.RemarkK
+import all Kane2017.Section1.Sharpness
+import all Kane2017.Section1.Stirling
+import all Kane2017.Section1.Theorem1
+import all Kane2017.Section2.Elementary
+import all Kane2017.Section2.Energy
+import all Kane2017.Section2.Lemma8
+import all Kane2017.Section2.Numerics
+import all Kane2017.Section2.Remark9
+import all Kane2017.Solution
 -- With several papers (references/multi-paper.md), `find ProjectName` in place of `find Kane2017`
 -- lists every paper's modules and `Common/`, and the second `find` every paper's Solution.
 import all Kane2017.Defs
@@ -113,7 +136,7 @@ meta def paperResults : List (String × Name) :=
    ("abc:large", ``Kane2017.outside),
    ("abc:rewrite", ``Kane2017.rewrite_sum),
    ("f:pos", ``Kane2017.fK_pos),
-   ("xyz", ``Kane2017.xOf_mem),
+   ("xyz", ``Kane2017.xOf_mem_six),
    ("fpx", ``Kane2017.nonneg_of_crit),
    ("fpx:rewrite", ``Kane2017.rewrite_F),
    ("fpx:crit", ``Kane2017.Fp_nonneg_of_crit),
@@ -146,6 +169,7 @@ meta def paperResults : List (String × Name) :=
    ("rem:k:dvdu", ``Kane2017.uCurve_deriv),
    ("rem:k:d2vdu2", ``Kane2017.uCurve_concave_one),
    ("rem:k:d2vdu2:false", ``Kane2017.uCurve_not_concave),
+   ("rem:k:d2vdu2:formula", ``Kane2017.uCurve_formula_false),
    ("rem:k:two", ``Kane2017.system_one_roots),
    ("rem:k:zero", ``Kane2017.FK_symm),
    ("rem:k:localmin", ``Kane2017.GK_localMin),

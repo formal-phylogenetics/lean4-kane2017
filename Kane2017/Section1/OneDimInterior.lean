@@ -70,8 +70,14 @@ theorem rewrite_F {a b c : ℝ} (ha : 0 < a) (ha1 : a < 1) (hb : 0 < b) (hb1 : b
     (hc1 : c < 1) : lhs a b c ≤ 1 ↔ 0 ≤ Fp (xOf a) (xOf b) (xOf c) := by
   sorry
 
-/-- **The region (6)** (`xyz`): for `a ∈ [ε, 1 - ε]`, `x = ((1-a)/a)^{1/p}` lies between
-`(ε/(1-ε))^{1/p}` and `((1-ε)/ε)^{1/p}`. The paper prints the exponent `p` in place of `1/p`. -/
+/-- **The region (6)** (`xyz`): for `ε < 1/2` and `a ∈ [ε, 1 - ε]`, `x = ((1-a)/a)^{1/p}` lies between
+`(ε/(1-ε))^p` and `((1-ε)/ε)^p`. -/
+theorem xOf_mem_six {ε a : ℝ} (hε : 0 < ε) (hε2 : ε < 1 / 2) (ha : ε ≤ a) (ha1 : a ≤ 1 - ε) :
+    (ε / (1 - ε)) ^ p ≤ xOf a ∧ xOf a ≤ ((1 - ε) / ε) ^ p := by
+  sorry
+
+/-- The image of `[ε, 1 - ε]` under the change of variables is `[(ε/(1-ε))^{1/p}, ((1-ε)/ε)^{1/p}]`,
+inside the box (6). -/
 theorem xOf_mem {ε a : ℝ} (hε : 0 < ε) (hε2 : ε < 1 / 2) (ha : ε ≤ a) (ha1 : a ≤ 1 - ε) :
     (ε / (1 - ε)) ^ (1 / p) ≤ xOf a ∧ xOf a ≤ ((1 - ε) / ε) ^ (1 / p) := by
   sorry

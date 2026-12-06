@@ -73,6 +73,7 @@ rem:k:system	claim	1
 rem:k:dvdu	claim	1
 rem:k:d2vdu2	claim	1
 rem:k:d2vdu2:false	claim	0
+rem:k:d2vdu2:formula	claim	0
 rem:k:two	claim	1	rem:k:d2vdu2
 rem:k:zero	claim	1
 rem:k:localmin	claim	1	rem:k:p

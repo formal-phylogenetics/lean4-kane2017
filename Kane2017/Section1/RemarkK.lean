@@ -18,9 +18,13 @@ critical point of `F(x) = ∑ f(xⱼ) - p log ∑ xⱼ`, `f(z) = log(1 + zᵖ)`,
 `uv^{1-p} = a + (b-1)v`.
 
 The sketch says that `v` is a convex function of `u`, with
-`d²v/du² = ((p-1)/vᵖ)(dv/du)(2-p)u/((b-1)vᵖ + (p-1)u) > 0`. This holds for `b = 1` and fails for
-`b ≥ 2`: for `k = 4`, `a = b = 2`, `v` is not convex (`uCurve_not_concave`). The proof here keeps the
-sketch and adds one step: at a minimum of `F` in the interior, the second-order condition along
+`d²v/du² = ((p-1)/vᵖ)(dv/du)(2-p)u/((b-1)vᵖ + (p-1)u) > 0`. The formula is wrong for every `b`: the
+second derivative is `(p-1)v((2-p)u - 2(b-1)vᵖ)/D³`, `D = (b-1)vᵖ + (p-1)u` (`uCurve_formula_false`
+for `b = 1`), and its sign, the convexity of `v`, holds for `b = 1` and fails for `b ≥ 2`: for
+`k = 4`, `a = b = 2`, `v` is not convex (`uCurve_not_concave`). The sketch also asks for `F ≥ 0` "for
+`ε ≤ x₁, …, x_k ≤ 1 - ε`", the range of the variables `aⱼ` rather than of `xⱼ = ((1 - aⱼ)/aⱼ)^{1/p}`
+(for `k = 3` the second critical point has `z = 2.48…`). The proof here keeps the sketch and adds one
+step: at a minimum of `F` in the interior, the second-order condition along
 `eᵢ - eⱼ` forbids two coordinates equal to a value where `f'' < 0`, that is above `(p-1)^{1/p}`; so
 `b = 1` (`critK_one_large`), where the sketch is right.
 -/
@@ -40,6 +44,11 @@ theorem pK_three : pK 3 = p := by
 
 /-- `p_2 = 2`. -/
 theorem pK_two : pK 2 = 2 := by
+  sorry
+
+/-- `p_k < p_{k-1}` for `k ≥ 3`: the exponent `1/p` grows with `k`, which the induction on `k` of the
+boundary cases uses. -/
+theorem pK_lt_pred {k : ℕ} (hk : 3 ≤ k) : pK k < pK (k - 1) := by
   sorry
 
 /-- (`rem:k:p`) For `k ≥ 3`, `1 < p_k < 2` ("since `1 < p < 2`") and `p_k > k/(k-1)`. -/
@@ -130,11 +139,27 @@ theorem uCurve_deriv {k a b : ℕ} (hk : 3 ≤ k) (ha : 1 ≤ a) (hb : 1 ≤ b) 
         1 / u' = v / ((b - 1) * v ^ pK k + (pK k - 1) * uCurve k a b v) := by
   sorry
 
-/-- (`rem:k:d2vdu2`) The second derivative of `v(u)`:
-`d²v/du² = (p-1) v ((2-p)u - 2(b-1)vᵖ)/D³`, `D = (b-1)vᵖ + (p-1)u`; for `b = 1` it is the paper's
-`((p-1)/vᵖ)(dv/du)(2-p)u/D`, positive: `u(v)` is concave, and `v(u)` convex. -/
+/-- (`rem:k:d2vdu2`) The convexity of `v(u)` for `b = 1`: `u(v) = a v^{p-1}` is strictly concave, so
+its inverse `v(u)` is convex, as the sketch says. -/
 theorem uCurve_concave_one {k a : ℕ} (hk : 3 ≤ k) (ha : 1 ≤ a) :
     StrictConcaveOn ℝ (Set.Ioi 0) (uCurve k a 1) := by
+  sorry
+
+/-- The second derivative of `u(v)`: `u''(v) = (p-1) v^{p-3} (a(p-2) + (b-1)p v)`; then
+`d²v/du² = -u''(v)/u'(v)³ = (p-1)v((2-p)u - 2(b-1)vᵖ)/D³`, `D = (b-1)vᵖ + (p-1)u`. -/
+theorem uCurve_second_deriv {k a b : ℕ} {v : ℝ} (hv : 0 < v) :
+    HasDerivAt (deriv (uCurve k a b))
+      ((pK k - 1) * v ^ (pK k - 3) * (a * (pK k - 2) + (b - 1) * pK k * v)) v := by
+  sorry
+
+/-- **The sketch's formula is wrong** (`rem:k:d2vdu2:formula`), already for `b = 1`: at `k = 3`,
+`a = 2`, `b = 1`, `v = 2`, `-u''(v)/u'(v)³` differs from the sketch's
+`((p-1)/vᵖ)(dv/du)(2-p)u/((b-1)vᵖ + (p-1)u)` with `dv/du = 1/u'(v)`. -/
+theorem uCurve_formula_false :
+    -((pK 3 - 1) * (2 : ℝ) ^ (pK 3 - 3) * (2 * (pK 3 - 2))) /
+        ((2 : ℝ) * (pK 3 - 1) * (2 : ℝ) ^ (pK 3 - 2)) ^ 3 ≠
+      (pK 3 - 1) / (2 : ℝ) ^ pK 3 * (1 / ((2 : ℝ) * (pK 3 - 1) * (2 : ℝ) ^ (pK 3 - 2))) *
+        ((2 - pK 3) * uCurve 3 2 1 2 / ((pK 3 - 1) * uCurve 3 2 1 2)) := by
   sorry
 
 /-- **The step of the sketch that fails** (`rem:k:d2vdu2:false`): for `k = 4` and `a = b = 2`, `u(v)` is not
