@@ -20,7 +20,7 @@ D. Kane, T. Tao, *A bound on partitioning clusters*, Electron. J. Combin. 24 (20
 
 @[expose] public noncomputable section
 
-namespace External.KaneTao2017
+namespace Kane2017
 
 open Finset
 
@@ -43,4 +43,4 @@ def conv {ι : Type*} [Fintype ι] [DecidableEq ι] (f g h : Finset ι → ℝ) 
 def lpNorm {ι : Type*} [Fintype ι] (q : ℝ) (f : Finset ι → ℝ) : ℝ :=
   (∑ x, |f x| ^ q) ^ (1 / q)
 
-end External.KaneTao2017
+end Kane2017

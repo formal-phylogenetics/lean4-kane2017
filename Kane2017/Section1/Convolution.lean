@@ -1,6 +1,6 @@
 module
 
-public import AstralIII.External.KaneTao2017.OneDim
+public import Kane2017.Section1.OneDim
 public import Mathlib.Logic.Equiv.Fintype
 
 /-!
@@ -16,7 +16,7 @@ norms. Here `{0,1}ⁿ` is the set of subsets of a finite set of coordinates `ι`
 
 @[expose] public noncomputable section
 
-namespace External.KaneTao2017
+namespace Kane2017
 
 open Finset
 
@@ -230,4 +230,4 @@ theorem theorem2 (ι : Type*) [Fintype ι] [DecidableEq ι] : ConvEstimate ι :=
         (convEstimate_sum ih convEstimate_unit)
   exact ConvEstimate.of_equiv (Fintype.equivFin ι).symm (hfin _)
 
-end External.KaneTao2017
+end Kane2017

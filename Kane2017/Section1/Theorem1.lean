@@ -1,6 +1,6 @@
 module
 
-public import AstralIII.External.KaneTao2017.Convolution
+public import Kane2017.Section1.Convolution
 public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
@@ -17,7 +17,7 @@ species; it is stated for finite sets.
 
 @[expose] public noncomputable section
 
-namespace External.KaneTao2017
+namespace Kane2017
 
 open Finset
 
@@ -216,4 +216,4 @@ theorem three_div_p_bounds : 1.7259 < 3 / p ∧ 3 / p < 1.726 ∧ 1.738 < p ∧ 
   · rw [lt_div_iff₀ hp0]; nlinarith
   · rw [div_lt_iff₀ hp0]; nlinarith
 
-end External.KaneTao2017
+end Kane2017

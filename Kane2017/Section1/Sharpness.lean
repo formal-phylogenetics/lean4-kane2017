@@ -1,6 +1,6 @@
 module
 
-public import AstralIII.External.KaneTao2017.Theorem1
+public import Kane2017.Section1.Theorem1
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Data.Nat.Choose.Central
 public import Mathlib.Data.Nat.Choose.Sum
@@ -21,7 +21,7 @@ source compares the two counts by Stirling's formula; here by elementary bounds:
 
 @[expose] public noncomputable section
 
-namespace External.KaneTao2017
+namespace Kane2017
 
 open Finset Filter Topology
 
@@ -182,4 +182,4 @@ theorem sharp {q : ℝ} (hq : p < q) :
     _ < C * B := by gcongr
     _ ≤ _ := hT
 
-end External.KaneTao2017
+end Kane2017

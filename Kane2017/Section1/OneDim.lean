@@ -1,7 +1,7 @@
 module
 
-public import AstralIII.External.KaneTao2017.Defs
-public import AstralIII.External.KaneTao2017.Entropy
+public import Kane2017.Section1.Defs
+public import Kane2017.Section1.Entropy
 
 /-!
 # Kane, Tao 2017: the one-dimensional inequality
@@ -39,7 +39,7 @@ result: the report's table of cited results):
 
 @[expose] public noncomputable section
 
-namespace External.KaneTao2017
+namespace Kane2017
 
 open Real
 
@@ -229,4 +229,4 @@ theorem one_dim_fails {q : ℝ} (hq : p < q) :
       (one_div_lt_one_div_of_lt hp0 hq)
   linarith [one_dim_eq]
 
-end External.KaneTao2017
+end Kane2017

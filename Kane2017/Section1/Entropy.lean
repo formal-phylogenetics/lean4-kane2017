@@ -27,7 +27,7 @@ inequality of Kane and Tao.
 
 @[expose] public noncomputable section
 
-namespace External.KaneTao2017
+namespace Kane2017
 
 open Real Set
 
@@ -322,4 +322,4 @@ theorem kt_gibbs {q a : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (ha0 : 0 < a) (ha1 
   have h2 := kt_mul_log_le hq0 (sub_pos.2 ha1)
   linarith
 
-end External.KaneTao2017
+end Kane2017
