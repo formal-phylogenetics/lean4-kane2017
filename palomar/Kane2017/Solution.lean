@@ -3,7 +3,7 @@ module
 public import Kane2017.Section1.Stirling
 public import Kane2017.Section1.Numerics
 public import Kane2017.Section1.Remark3
-public import Kane2017.Section1.RemarkK
+public import Kane2017.Section1.RemarkK.Conv
 public import Kane2017.Section1.OneDimEntropy
 public import Kane2017.Section1.Sharpness
 public import Kane2017.Section2.Remark9

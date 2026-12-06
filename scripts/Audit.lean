@@ -22,7 +22,9 @@ import all Kane2017.Section1.OneDimEntropy
 import all Kane2017.Section1.OneDimInterior
 import all Kane2017.Section1.OneDimPaper
 import all Kane2017.Section1.Remark3
-import all Kane2017.Section1.RemarkK
+import all Kane2017.Section1.RemarkK.Basic
+import all Kane2017.Section1.RemarkK.Conv
+import all Kane2017.Section1.RemarkK.OneDim
 import all Kane2017.Section1.Sharpness
 import all Kane2017.Section1.Stirling
 import all Kane2017.Section1.Theorem1
