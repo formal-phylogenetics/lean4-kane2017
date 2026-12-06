@@ -1,0 +1,8 @@
+# Differences between the routes of the formal proofs and the paper's proofs, each with its reason.
+# Format: label<TAB>±other<TAB>reason. The routes of the paper are in docs/Kane2017/paper_routes.tsv; the
+# report, docs/Kane2017/REPORT.md, lists the departures. A row with the label `*` records a result used without
+# citation throughout.
+elem:concave	-elem:false	The paper's step "(2p-2)x^{p/2} <= (2p-2)x <= px" is false for every x > 0 (elem:false); the sign of the bracket of L'' comes from elem:bracket instead (departure, recorded in the docstring of elemL_strictConcaveOn).
+elem:concave	+elem:bracket	The repair of the false step: (2p-2)x^{p/2} + p - 4 - px <= (p-2)x + p - 4 <= 2p - 6 < 0 on (0, 1].
+elem:one	-elem:one:values	The paper compares the second derivatives at 1 by their decimals (5.60917... < 6.14560...); the proof compares the same two expressions symbolically (difference p(3-p)/2 > 0), the decimals being proved in a later module.
+up:roots	-up:values	The value g(0) (printed 0 for 1) is not needed: the slope 1/(2(p-1)) - 1 < 0 of g - id at u = 2, which the paper does not state, gives the second solution and, with the convexity of g - id, its uniqueness (a gap in the paper's list of facts, recorded in the docstring of up_roots).
