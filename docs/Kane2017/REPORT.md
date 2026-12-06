@@ -32,7 +32,7 @@ Status of the formalization:
 
 | Kind | Findings |
 | --- | --- |
-| Errors | E3: the monotonicity of `x ↦ x + x^{1-p}` is stated backwards (conclusion holds). E4: `1 + (u/2)^{1/(p-1)}` is `1`, not `0`, at `u = 0`. E6: Remark 6's formula for `d²v/du²` is wrong for every `b`, and `v(u)` is not convex for `b ≥ 2`, so the sketch's count of critical points fails. E8: "`(2p-2)x ≤ px`" in the proof of Lemma 8 is false for every `x > 0` (the concavity it serves holds). |
+| Errors | E3: the monotonicity of `x ↦ x + x^{1-p}` is stated backwards (conclusion holds). E4: `1 + (u/2)^{1/(p-1)}` is `1`, not `0`, at `u = 0`. E6: Remark 6's formula for `d²v/du²` is wrong for every `b`, and `v(u)` is not convex for `b ≥ 2`, so the sketch's count of critical points fails for `k ≥ 4`. E8: "`(2p-2)x ≤ px`" in the proof of Lemma 8 is false for every `x > 0` (the concavity it serves holds). |
 | Gaps | E1: the reduction of Theorem 2 to `n = 1` assumes `f, g, h ≥ 0` with non-zero norms. E2: near `(0, 1, 1)` the "expression" of the left side of (4) is only an upper bound. E4: the facts listed for (9) do not give its second solution. E5: Remark 6 states the interior region in the wrong variables. E7: Remark 6 uses `p_k ≤ p_{k-1}` and `p_k > k/(k-1)` without proof. |
 | Missing hypotheses | None. |
 | Redundant hypotheses | `n ≥ 1` in Theorem 2 and Remark 6 (Section 5). |
@@ -109,7 +109,7 @@ than `u` for sufficiently large `u`. As a consequence, the equation (9) has exac
   `u = 2` and above it far out may stay above it after `2`. The paper reads the second solution off
   its Figure 2 and computes it, `u = 10.70297…`. The missing fact is the slope of `g - id` at `2`,
   `1/(2(p-1)) - 1 < 0` (since `p > 3/2`): `g < id` just after `2`, so a second solution exists, and with
-  convexity there are no others. [`Kane2017.up_roots`](../../Kane2017/Section1/OneDimInterior.lean#L444) adds it; the value at `0` is not needed.
+  convexity there are no others. [`Kane2017.up_roots`](../../Kane2017/Section1/OneDimInterior.lean#L446) adds it; the value at `0` is not needed.
 
 ### E5. Remark 6, the interior region (TeX l. 299)
 
@@ -127,15 +127,17 @@ and so as before the equation `u = a-1+bv` has at most two solutions."
   `d²v/du² = (p-1) v ((2-p)u - 2(b-1)vᵖ)/D³`, `D = (b-1)vᵖ + (p-1)u` (from
   `u(v) = (a + (b-1)v)v^{p-1}`, [`Kane2017.uCurve_second_deriv`](../../Kane2017/Section1/RemarkK/OneDim.lean#L371)). For `b = 1` the printed formula has
   `vᵖD` where `D²` belongs, and they agree only where `vᵖ = (p-1)u`: at `k = 3`, `a = 2`, `b = 1`, `v = 2`
-  the second derivative is `0.0864…` and the printed formula gives `0.0638…`
+  the second derivative is `0.08636…` and the printed formula gives `0.06375…`
   ([`Kane2017.uCurve_formula_false`](../../Kane2017/Section1/RemarkK/OneDim.lean#L392)).
 - The sign, and so the convexity of `v(u)`, holds for `b = 1` ([`Kane2017.uCurve_concave_one`](../../Kane2017/Section1/RemarkK/OneDim.lean#L358)) and fails
   for `b ≥ 2`: for `k = 4`, `a = b = 2`, `u(v)` is not concave ([`Kane2017.uCurve_not_concave`](../../Kane2017/Section1/RemarkK/OneDim.lean#L449)). The
-  count of critical points then fails for `b ≥ 2` as argued.
+  count of critical points then fails as argued for the splits with `a, b ≥ 2`, which exist for
+  `k ≥ 4`; a split with `a = 1` is one with `b = 1` after exchanging `x` and `z`, so for `k = 3` the
+  sketch's argument stands (as in Section 1).
 - Remark 6's statements hold: P. Ivanisvili proved them by another argument (Section 10), and the
   formalization proves them along the sketch with one added step: at a minimum inside the cube, the
   second-order condition along `eᵢ - eⱼ` forbids two coordinates above `(p-1)^{1/p}`, where `f'' < 0`, so
-  `b = 1` ([`Kane2017.critK_one_large`](../../Kane2017/Section1/RemarkK/OneDim.lean#L468)).
+  one coordinate is apart from the others ([`Kane2017.critK_one_large`](../../Kane2017/Section1/RemarkK/OneDim.lean#L468)).
 
 ### E7. Remark 6, facts about `p_k` (TeX l. 298, 312, 315)
 
@@ -143,7 +145,7 @@ The sketch uses three facts about `p_k = log_k(k^k/(k-1)^{k-1})` that it does no
 ("since `1 < p < 2`"), `p_k > k/(k-1)` ("which in turn follows from the inequality `p > k/(k-1)`"), and,
 in "an induction on `k` to handle boundary cases", `p_k ≤ p_{k-1}`: on a face `aⱼ = 1` the remaining
 `k - 1` terms carry the exponent `1/p_k`, the induction hypothesis `1/p_{k-1}`. All three hold for
-`k ≥ 3` ([`Kane2017.pK_bounds`](../../Kane2017/Section1/RemarkK/Basic.lean#L169), [`Kane2017.pK_lt_pred`](../../Kane2017/Section1/RemarkK/Basic.lean#L103), from bounds on `log(1 + 1/t)`).
+`k ≥ 3` ([`Kane2017.pK_bounds`](../../Kane2017/Section1/RemarkK/Basic.lean#L170), [`Kane2017.pK_lt_pred`](../../Kane2017/Section1/RemarkK/Basic.lean#L104), from bounds on `log(1 + 1/t)`).
 
 ### E8. Lemma 8, the concavity of the left side of (10) (TeX l. 355)
 
@@ -199,8 +201,8 @@ None: every statement holds as printed.
 | Result | The paper's argument | The formalization's | Why it is necessary | E-item |
 | --- | --- | --- | --- | --- |
 | Theorem 2, the case `n = 1` ([`Kane2017.unit_bound`](../../Kane2017/Section1/Convolution.lean#L29)); likewise Remark 6 ([`Kane2017.convKEstimate_unit_of`](../../Kane2017/Section1/RemarkK/Conv.lean#L264)) | normalizes `f, g, h` and writes `f(0) = a^{1/p}` | passes to `\|f\|, \|g\|, \|h\|` and treats a zero norm apart, then the same normalization | the step has a gap: it needs `f ≥ 0` and non-zero norms | E1 |
-| The solutions of (9) ([`Kane2017.up_roots`](../../Kane2017/Section1/OneDimInterior.lean#L444)) | convexity, `g(2) = 2`, the value at `0`, `g(u) > u` for large `u`, and the figure | the same convexity, with the slope `1/(2(p-1)) - 1 < 0` of `g - id` at `2` | the paper's facts do not give the second solution | E4 |
-| Remark 6, the critical points inside the cube ([`Kane2017.critK_one_large`](../../Kane2017/Section1/RemarkK/OneDim.lean#L468), [`Kane2017.inequalityK`](../../Kane2017/Section1/RemarkK/OneDim.lean#L1337)) | `v(u)` is convex for every split `(a, b)`, so at most two solutions | at a minimum, the second-order condition gives `b = 1`, where `v(u)` is convex | the convexity is false for `b ≥ 2` | E6 |
+| The solutions of (9) ([`Kane2017.up_roots`](../../Kane2017/Section1/OneDimInterior.lean#L446)) | convexity, `g(2) = 2`, the value at `0`, `g(u) > u` for large `u`, and the figure | the same convexity, with the slope `1/(2(p-1)) - 1 < 0` of `g - id` at `2` | the paper's facts do not give the second solution | E4 |
+| Remark 6, the critical points inside the cube ([`Kane2017.critK_one_large`](../../Kane2017/Section1/RemarkK/OneDim.lean#L468), [`Kane2017.inequalityK`](../../Kane2017/Section1/RemarkK/OneDim.lean#L1344)) | `v(u)` is convex for every split `(a, b)`, so at most two solutions | at a minimum, the second-order condition leaves one coordinate apart, where `v(u)` is convex | the convexity is false for the splits with `a, b ≥ 2` (`k ≥ 4`) | E6 |
 | Lemma 8, the concavity of the left side of (10) ([`Kane2017.elemL_strictConcaveOn`](../../Kane2017/Section2/Elementary.lean#L278)) | `(2p-2)x^{p/2} ≤ (2p-2)x ≤ px` | `(2p-2)x^{p/2} + p - 4 - px ≤ (p-2)x + p - 4 ≤ 2p - 6 < 0` | the paper's inequality is false | E8 |
 
 ## 8. What each result depends on
@@ -219,9 +221,11 @@ Every result depends only on [`propext`](https://leanprover-community.github.io/
 The labels are those of [`docs/Kane2017/paper_routes.tsv`](paper_routes.tsv), where each result's Lean name appears in its
 docstring. The route check finds that every proof uses the results that the paper's proof cites,
 except the differences recorded in [`docs/Kane2017/route_differences.tsv`](route_differences.tsv), each with its reason: the
-four departures of Section 7, Remark 6's reuse of the three-variable steps in `k` variables ("by
-repeating the above arguments"), and facts the paper uses without citing them (the trivial case
-`n = 0` of Theorem 7, `1 < p_k < 2`).
+departure of Lemma 8 (E8), which replaces a step of the paper's route; Remark 6's reuse of the
+three-variable steps in `k` variables ("by repeating the above arguments"); and facts the paper uses
+without citing them (the trivial case `n = 0` of Theorem 7, `1 < p_k < 2`). The other departures of
+Section 7 add steps that are not results of the paper and leave the routes as they are; their
+docstrings state them.
 
 ## 9. Not formalized
 
@@ -297,7 +301,7 @@ formalization was found.
 ### Simpler proofs
 
 - The second critical point of (7) (TeX l. 269–277). At a critical point `(x, x, z)` with `u = x^{-p}`,
-  the left side of (7) is `(3 - p) log(1 + u) - log(2u)` ([`Kane2017.Fp_crit_eq`](../../Kane2017/Section1/OneDimInterior.lean#L576)), which vanishes at
+  the left side of (7) is `(3 - p) log(1 + u) - log(2u)` ([`Kane2017.Fp_crit_eq`](../../Kane2017/Section1/OneDimInterior.lean#L578)), which vanishes at
   `u = 2` and `u = 8` and increases for `u > 1/(2 - p)`. So the paper's six-digit evaluation can be
   replaced by one comparison: the second solution of (9) exceeds `8` because `1 + 4^{1/(p-1)} < 8`,
   that is `4^{1/(p-1)} = 6.54… < 7`. Checked on paper.

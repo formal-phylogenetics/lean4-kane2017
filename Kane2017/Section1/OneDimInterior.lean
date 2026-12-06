@@ -440,7 +440,9 @@ private lemma int_hasDerivAt_gU_sub : HasDerivAt (fun u => gU u - u) (1 / (p - 1
 the paper lists (`g` convex, `g(2) = 2`, its value at `0`, `g(u) > u` for large `u`) do not give the second
 solution, which the paper reads off its Figure 2 and computes numerically. The proof adds the slope of
 `g - id` at `2`, `1/(2(p-1)) - 1 < 0`: `g < id` just after `2`, so a second solution exists, and with the
-convexity of `g - id` there are no others; the value at `0` is not needed. -/
+convexity of `g - id` there are no others; the value at `0` is not needed. (The sign change of `g - id`
+at the paper's root `10.70297…`, proved in `Kane2017.Section1.Numerics`, would also give the second
+solution, but that module builds on this one.) -/
 theorem up_roots : ∃ u₂, 2 < u₂ ∧ gU u₂ = u₂ ∧ ∀ u, 0 ≤ u → gU u = u → u = 2 ∨ u = u₂ := by
   have hp1 := int_p_sub_one_pos
   obtain ⟨hg2, -⟩ := gU_two_zero

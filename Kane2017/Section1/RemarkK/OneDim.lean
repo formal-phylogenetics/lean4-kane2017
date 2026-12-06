@@ -1207,7 +1207,10 @@ private lemma rk_outside {k : ℕ} (hk : 3 ≤ k)
 the point is critical (`isCritK_of_isLocalMin`); its coordinates take at most two values
 (`isCritK_two_values`); with one value it is the symmetric point, where `F = 0` (`FK_symm`); with
 two, the larger is above `(p-1)^{1/p}` and is taken once (`critK_one_large`), and `F > 0`
-(`FK_pos_other`). -/
+(`FK_pos_other`). Departure from the paper: the sketch counts the critical points of every split
+`(a, b)` by the convexity of `v(u)`, which fails when `a, b ≥ 2` (`uCurve_not_concave`); the
+second-order condition at a minimum (`critK_one_large`) leaves only the splits with one coordinate
+apart, where the convexity holds. -/
 private lemma rk_FK_nonneg_of_isLocalMin {k : ℕ} (hk : 3 ≤ k) (y : Fin k → ℝ)
     (hy : ∀ j, 0 < y j) (h : IsLocalMin (FK k) y) : 0 ≤ FK k y := by
   have hcrit := isCritK_of_isLocalMin (by omega) y hy h
@@ -1333,7 +1336,11 @@ private lemma rk_xK_anti {k : ℕ} (hk : 2 ≤ k) {b c : ℝ} (hb : 0 < b) (hbc 
 /-! ### The inequality -/
 
 /-- **The one-dimensional inequality for `k` functions** (`rem:k:onedim`): for `k ≥ 2` and
-`a ∈ [0, 1]ᵏ`, `∑ⱼ ((1 - aⱼ) ∏_{i ≠ j} aᵢ)^{1/p_k} ≤ 1`. -/
+`a ∈ [0, 1]ᵏ`, `∑ⱼ ((1 - aⱼ) ∏_{i ≠ j} aᵢ)^{1/p_k} ≤ 1`. By the sketch of Remark 6: induction on `k`
+from `k = 2` (the Cauchy-Schwarz inequality of (5)) for the faces, the corner and continuity, the
+compact box in the coordinates `xⱼ`, and `F ≥ 0` at a minimum inside it. Departure from the paper: at
+that minimum the second-order condition (`critK_one_large`) leaves only the splits with one
+coordinate apart, since the sketch's convexity of `v(u)` fails for the splits with `a, b ≥ 2`. -/
 theorem inequalityK {k : ℕ} (hk : 2 ≤ k) (a : Fin k → ℝ) (ha : ∀ j, 0 ≤ a j ∧ a j ≤ 1) :
     lhsK k a ≤ 1 := by
   induction k, hk using Nat.le_induction with

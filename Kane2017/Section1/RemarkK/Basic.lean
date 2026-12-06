@@ -23,7 +23,8 @@ second derivative is `(p-1)v((2-p)u - 2(b-1)vᵖ)/D³`, `D = (b-1)vᵖ + (p-1)u`
 for `b = 1`), and its sign, the convexity of `v`, holds for `b = 1` and fails for `b ≥ 2`: for
 `k = 4`, `a = b = 2`, `v` is not convex (`uCurve_not_concave`). The sketch also asks for `F ≥ 0` "for
 `ε ≤ x₁, …, x_k ≤ 1 - ε`", the range of the variables `aⱼ` rather than of `xⱼ = ((1 - aⱼ)/aⱼ)^{1/p}`
-(for `k = 3` the second critical point has `z = 2.48…`). The proof here keeps the sketch and adds one
+(for `k = 3` the second critical point has `z = 2.48…`). The error matters only for the splits with `a, b ≥ 2`, which exist for `k ≥ 4`: a split with `a = 1`
+is a split with `b = 1` after exchanging `x` and `z`. The proof here keeps the sketch and adds one
 step: at a minimum of `F` in the interior, the second-order condition along
 `eᵢ - eⱼ` forbids two coordinates equal to a value where `f'' < 0`, that is above `(p-1)^{1/p}`; so
 `b = 1` (`critK_one_large`), where the sketch is right.
