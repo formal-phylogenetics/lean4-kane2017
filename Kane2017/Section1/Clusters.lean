@@ -161,7 +161,7 @@ theorem sets_reduce_disjoint_iff {Y : Finset (Set α)} {A B : Set α} (hA : A �
     exact Set.disjoint_left.1 hd hω ((mem_image_collapse_iff hB ω).1 hω₂)
 
 open Classical in
-/-- (`main:finite`) The reduction keeps the relation `A = A₁ ⊎ A₂` among members of `Y`. -/
+/-- (Part of main:finite.) The reduction keeps the relation `A = A₁ ⊎ A₂` among members of `Y`. -/
 theorem sets_reduce_partition_iff {Y : Finset (Set α)} {A₁ A₂ A : Set α} (h₁ : A₁ ∈ Y)
     (h₂ : A₂ ∈ Y) (h : A ∈ Y) :
     (Disjoint A₁ A₂ ∧ A₁ ∪ A₂ = A) ↔
