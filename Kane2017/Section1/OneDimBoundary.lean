@@ -59,7 +59,7 @@ theorem face_zero {b c : ℝ} (hb : 0 ≤ b) (hb1 : b ≤ 1) (hc : 0 ≤ c) (hc1
 `(αγ)^{1/p} + ((1 - β)(1 - γ)(1 - α))^{1/p} + (αβ)^{1/p}`. The paper writes "we can write the
 left-hand side of (4) as" this expression: it is an upper bound, the terms of `L` being
 `(α(1 - β)γ)^{1/p}` and `((1 - γ)αβ)^{1/p}`. -/
-theorem corner_le {α β γ : ℝ} (hα : 0 ≤ α) (hα1 : α ≤ 1) (hβ : 0 ≤ β) (hβ1 : β ≤ 1) (hγ : 0 ≤ γ)
+theorem corner_le {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hβ1 : β ≤ 1) (hγ : 0 ≤ γ)
     (hγ1 : γ ≤ 1) :
     lhs α (1 - β) (1 - γ) ≤
       (α * γ) ^ (1 / p) + ((1 - β) * (1 - γ) * (1 - α)) ^ (1 / p) + (α * β) ^ (1 / p) := by
@@ -145,7 +145,7 @@ theorem corner : ∃ δ > 0, ∀ α β γ : ℝ, 0 ≤ α → α ≤ 1 → 0 ≤
     div_le_div_of_nonneg_left hs0 (by positivity) (by linarith)
   have hA := corner_amgm hα hβ hγ
   have hC := corner_concave hα hα1 hβ hβ1 hγ hγ1 hs1
-  have hL := corner_le hα hα1 hβ hβ1 hγ hγ1
+  have hL := corner_le hα hβ hβ1 hγ hγ1
   linarith [hA.1, hA.2]
 
 /-- The continuity argument: if `L(x₀, y) < 1` for every `y` in a compact set `K ⊆ ℝ²`, then

@@ -72,8 +72,9 @@ theorem mem_image_collapse_iff {Y : Finset (Set α)} {A : Set α} (hA : A ∈ Y)
   rw [sets_cellOf_eq_of_collapse_eq he] at hmem
   exact (sets_mem_cellOf.1 hmem).2
 
-/-- (part of main:finite) After the replacement, every member of `Y` is finite. -/
-theorem finite_image_collapse {Y : Finset (Set α)} {A : Set α} (hA : A ∈ Y) :
+/-- (part of main:finite) After the replacement, every set is finite, the members of `Y` among them: the
+points of finite cells lie in finitely many finite cells, and each infinite cell is one point. -/
+theorem finite_image_collapse (Y : Finset (Set α)) (A : Set α) :
     (collapse Y '' A).Finite := by
   -- the image of any set is finite: the points whose cell is finite lie in the finitely many
   -- finite cells, and the others go to the finitely many cells
@@ -119,7 +120,7 @@ theorem partition_collapse_iff {Y : Finset (Set α)} {A₁ A₂ A : Set α} (h�
 /-- The points of the members of `Y` after the replacement: a finite set (`finite_image_collapse`),
 the coordinates of the reduction to finite sets. -/
 def sets_points (Y : Finset (Set α)) : Finset (α ⊕ Finset (Set α)) :=
-  (Y.finite_toSet.biUnion fun _ hA => finite_image_collapse hA).toFinset
+  (Y.finite_toSet.biUnion fun A _ => finite_image_collapse Y A).toFinset
 
 open Classical in
 /-- A set after the replacement, as a subset of the finite set of coordinates `sets_points Y`. -/

@@ -465,7 +465,7 @@ theorem uCurve_not_concave : ¬ ConcaveOn ℝ (Set.Ioi 0) (uCurve 4 2 2) := by
 /-- **The second-order condition**, a step that the proof adds to the sketch: at a local minimum of `F` in `(0, ∞)ᵏ`, a
 value above `(p-1)^{1/p}`, where `f'' < 0`, is taken by one coordinate at most; so at a minimum with
 two values, `b = 1`. -/
-theorem critK_one_large {k : ℕ} (hk : 3 ≤ k) (x : Fin k → ℝ) (hx : ∀ j, 0 < x j)
+theorem critK_one_large {k : ℕ} (hk : 3 ≤ k) (x : Fin k → ℝ)
     (h : IsLocalMin (FK k) x) {i j : Fin k} (hij : i ≠ j) (hi : (pK k - 1) ^ (1 / pK k) < x i) :
     x j ≠ x i := by
   intro hji
@@ -1249,7 +1249,7 @@ private lemma rk_FK_nonneg_of_isLocalMin {k : ℕ} (hk : 3 ≤ k) (y : Fin k →
       · exact ⟨j, i, hij, h'⟩
     have hothers : ∀ l, l ≠ j₀ → y l = y j₁ := by
       intro l hl
-      have hl' : y l ≠ y j₀ := critK_one_large hk y hy h (Ne.symm hl) hj₀
+      have hl' : y l ≠ y j₀ := critK_one_large hk y h (Ne.symm hl) hj₀
       rcases hst l with h1 | h1 <;> rcases hst j₁ with h2 | h2 <;> rcases hst j₀ with h3 | h3
       all_goals first
         | exact h1.trans h2.symm
