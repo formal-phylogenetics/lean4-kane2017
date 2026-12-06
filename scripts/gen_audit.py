@@ -59,7 +59,8 @@ def labelled():
     missing = [l for l in labels if l not in found]
     if bad or missing:
         sys.exit(f'labels named twice: {bad}; labels with no declaration: {missing}')
-    paper = [(l, found[l][0]) for l in labels if l not in cited]
+    # the cited results are also endpoints of the routes, so that a proof's use of them shows
+    paper = [(l, found[l][0]) for l in labels]
     ext = [(l, found[l][0]) for l in labels if l in cited]
     return paper, ext
 

@@ -310,7 +310,9 @@ meta def paperResults : List (String × Name) :=
    ("rem:l2", ``Kane2017.remark9_l2),
    ("rem:l2:split", ``Kane2017.remark9_step),
    ("rem:l2:four", ``Kane2017.remark9_four),
-   ("rem:l2:count", ``Kane2017.remark9_count)]
+   ("rem:l2:count", ``Kane2017.remark9_count),
+   ("young", ``External.Young.young_three_halves),
+   ("stirling", ``Kane2017.stirling_log)]
 
 /-- The theorems that Palomar's comparator checks (`theorem_names` of
 `palomar/Kane2017/comparator.json`), as the Solution restates them. -/

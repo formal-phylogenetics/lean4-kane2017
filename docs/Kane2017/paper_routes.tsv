@@ -32,7 +32,7 @@ abc:face0	claim	1
 abc:corner	claim	1	abc:corner:le,abc:corner:prod,abc:corner:concave,abc:corner:amgm
 abc:corner:le	claim	1
 abc:corner:prod	claim	1
-abc:corner:concave	claim	1
+abc:corner:concave	claim	1	abc:corner:prod
 abc:corner:amgm	claim	1
 abc:small	claim	1	abc:face0,abc:corner
 bcp	equation	1	bcp:cs
@@ -41,7 +41,7 @@ abc:large	claim	1	abc:small,bcp
 abc:rewrite	claim	1
 f:pos	claim	1
 xyz	equation	1
-fpx	equation	1
+fpx	equation	1	xyo
 fpx:rewrite	claim	1	abc:rewrite
 fpx:crit	claim	1	phi:shape,up,crit:values,crit:first,crit:second
 xyo	equation	1	xyo:deriv
