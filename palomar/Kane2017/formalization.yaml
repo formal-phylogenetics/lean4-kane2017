@@ -1,0 +1,245 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A bound on partitioning clusters (Kane, Tao 2017)"
+  description: >-
+    A formalization of D. Kane and T. Tao, "A bound on partitioning clusters", Electron. J. Combin.
+    24(2) (2017) #P2.31. For a finite collection X of sets, the number of triples (A1, A2, A) in X^3
+    with A the disjoint union of A1 and A2 is at most |X|^(3/p), p = log_3(27/4) = 1.73814..., and the
+    exponent is best possible; the count bounds the running time of ASTRAL's dynamic program over
+    clusters. The proof is a convolution estimate on {0,1}^n, f*g*h(1^n) <= ||f||_p ||g||_p ||h||_p,
+    reduced by tensorization to a one-dimensional inequality, proved by compactness and a numerical
+    study of the critical points.
+
+
+    Proved, nothing assumed: Theorem 1 for arbitrary sets, by the paper's reduction to finite cells,
+    and its sharpness by Stirling's formula; the trivial bound |X|^2 and the bound on ASTRAL's pairs;
+    Theorem 2 and Proposition 5; the one-dimensional inequality (4), its equality cases and the
+    sharpness of its exponent, by the paper's argument; Remark 3 (Young's inequality, proved by
+    Hoelder's inequality), Remark 4 (three collections); Remark 6, the bound for k parts with
+    p_k = log_k(k^k/(k-1)^(k-1)), along the paper's sketch with one step added where the sketch is
+    wrong; Theorem 7, the additive energy bound E(A) <= |A|^(log_2 6) for A in {0,1}^n and its
+    sharpness; Lemma 8; Remark 9; and every decimal the paper prints, by certified enclosures of
+    logarithms. The paper's descriptions of ASTRAL and its other citations of context are not
+    formalized.
+  authors:
+    - "The-Anh Vu-Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "The-Anh Vu-Le"
+
+classification:
+  arxiv: ["math.CO", "math.CA"]
+  msc2020: ["11B30", "05D05", "26D15", "05A20", "92D15"]
+
+sources:
+  - title: "A bound on partitioning clusters"
+    authors:
+      - "Daniel Kane"
+      - "Terence Tao"
+    id: "doi:10.37236/6797"
+    type: "article"
+    location: "Electronic Journal of Combinatorics 24(2) (2017) #P2.31, https://doi.org/10.37236/6797; arXiv:1702.00912v2"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+  - title: "On the multiplication of successions of Fourier constants"
+    authors:
+      - "W. H. Young"
+    type: "article"
+    location: "Proceedings of the Royal Society of London A 87 (1912) 331-339"
+    relationship: "background"
+    note: "Young's convolution inequality, which Remark 3 applies with exponents 3/2: External.Young.young_three_halves, proved by the standard argument from Hoelder's inequality."
+  - title: "Additive combinatorics"
+    authors:
+      - "Terence Tao"
+      - "Van H. Vu"
+    type: "book"
+    location: "Cambridge Studies in Advanced Mathematics 105, Cambridge University Press, 2006"
+    relationship: "background"
+    note: "The definition of additive energy used in Section 2."
+
+related_formalizations:
+  - id: "https://github.com/formal-phylogenetics/lean4-astral-iii"
+    relationship: "other"
+    note: "The formalization of ASTRAL-III, which proved Kane and Tao's Theorems 1 and 2 for finite sets, inequality (4) by an entropy argument and the sharpness of Theorem 1 by binomial bounds; this formalization started from those modules (imported, then reorganized), proves the paper's own arguments, and keeps those two arguments as theorems of their own."
+  - id: "https://github.com/formal-phylogenetics/lean4-tob-qmc"
+    relationship: "independent"
+    note: "Proves Kane and Tao's Theorem 1 for finite sets by an argument of its own; not consulted."
+  - id: "https://github.com/formal-phylogenetics/lean4-phylogenetics"
+    relationship: "builds-on"
+    note: "The collection's root library, which every repository of the collection requires; this formalization uses nothing from it."
+
+status:
+  scope: >-
+    Every mathematical claim of the paper is formalized and proved: its theorems, lemma, proposition
+    and remarks, the claims of its running text, and every decimal it prints (a printed d... with k
+    decimals is read as d <= v < d + 10^-k; two of Lemma 8's are rounded and stated within half a
+    unit). The results that its proofs cite are proved: Young's inequality in External/Young, Stirling's
+    formula and the Cauchy-Schwarz inequality from Mathlib. Not formalized: the description of ASTRAL's
+    algorithm and running time (the bound on its pairs of clusters is), the claims cited for context
+    (NP-hardness, statistical consistency), the analogies of Remark 3, Remark 10 (a suggestion), and the
+    figures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code 2.1.337 (VS Code extension, Claude Agent SDK)"
+      tool_setup: "The formalize-math-paper skill (https://github.com/vltanh/formalize-math-paper, version 4.8.1) with the conventions of lean4-phylogenetics; one main session and 12 sub-agents of the same model, at most 8 at once (seven provers in separate git worktrees; reviews of the statements, of the proofs and of the report; a literature search, with one helper of its own). The starting point was the Kane-Tao modules of lean4-astral-iii, written by the same model."
+      cost:
+        wall_time: "1.81 hours elapsed (2026-12-06 08:35 to 10:23 CST) to the commit that completes the report, with 3.3 hours of sub-agent working time"
+        spend_usd: "not tracked"
+        hardware: "local machine for Lean; models via API"
+      prompting_notes: "One prompt invoking the skill after the paper was added to the collection's catalog; the maintainer asked to start from lean4-astral-iii's modules and said that the dependency runs from this formalization to its users."
+  spend_usd: "not tracked"
+  notes: "The formalization, the audit of the paper and the packaging were made by AI agents following the formalize-math-paper skill, at the request of The-Anh Vu-Le. Agents other than their writers reviewed the statements against the paper, the proofs against the paper's arguments, and the report against the paper and the sources. Details: docs/Kane2017/CREDITS.md."
+
+fidelity:
+  divergences: >-
+    Statements (docs/Kane2017/REPORT.md, Section 3): the misprints in three statements are read as
+    meant: the equality cases of (4) are (0,1,1), (1,0,1), (1,1,0), (2/3,2/3,2/3) (the paper lists
+    (0,1,1) twice); Remark 6's bound counts k-tuples in X^k (printed X x X x X); Remark 9's sets are
+    subsets of {0,1}^n (printed as elements). Theorem 2 is proved for every n >= 0 and Remark 6 for k >= 2
+    in the library; the Challenge keeps the paper's n >= 1 and k >= 3. Proofs (Section 7): the reduction
+    of Theorem 2 to n = 1 passes to |f| and treats zero norms apart, since the paper's normalization
+    needs f >= 0 (E1); the second solution of (9) comes from the slope 1/(2(p-1)) - 1 < 0 of g - id at 2,
+    since the paper's listed facts do not give it (E4); in Remark 6 the second-order condition at a
+    minimum leaves only the splits with one coordinate apart, since the sketch's convexity of v(u) fails
+    for the splits with a, b >= 2, k >= 4 (E6); in Lemma 8 the bracket of the second derivative is
+    bounded by (p-2)x + p - 4 <= 2p - 6 < 0, since the paper's (2p-2)x <= px is false (E8). Every other
+    proof follows the paper's. Readings (Section 6): sets are Set alpha in a Finset; the cube is
+    Fin n -> Fin 2 with sums in Z^n (subsets of the coordinates in the library, with a bijection); the
+    additive energy is taken in Z^n; Remark 9's integral is a sum.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (claude-opus-5-5), one sub-agent, 2026-12-06: every statement against the paper's TeX, before the proofs, recomputing the numerical values and the paper's slips"
+    - "Claude Opus 5.5 (claude-opus-5-5), one sub-agent, 2026-12-06: every formal proof against the paper's argument (routes, departures, the checklist of hidden assumptions)"
+    - "Claude Opus 5.5 (claude-opus-5-5), one sub-agent, 2026-12-06: every finding of the report against the TeX, recomputing each value, and the report's account of the literature against the works"
+  notes: "No human has reviewed the formalization. The Challenge is compared to the Solution by Comparator."
+
+alignment:
+  namespace: "Kane2017Challenge"
+  statements:
+    - source: "Theorem 1 and the sentence after it"
+      lean: "Kane2017Challenge.p_value"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "p = 1.73814... and 3/p = 1.72598..."
+    - source: "Theorem 1"
+      lean: "Kane2017Challenge.theorem1"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "For a finite collection X of sets, the triples (A1, A2, A) with A = A1 disjoint union A2 number at most |X|^(3/p)."
+    - source: "Theorem 1, second part"
+      lean: "Kane2017Challenge.theorem1_sharp"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "For every q > p, some finite collection of subsets of {1..n} has more than |X|^(3/q) triples."
+    - source: "Equation (2)"
+      lean: "Kane2017Challenge.trivial_bound"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "The trivial bound |X|^2."
+    - source: "Remark 4"
+      lean: "Kane2017Challenge.remark4"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "Three collections X, X1, X2: at most |X|^(1/p) |X1|^(1/p) |X2|^(1/p) triples in X x X1 x X2."
+    - source: "Theorem 2"
+      lean: "Kane2017Challenge.theorem2"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "f*g*h(1^n) <= ||f||_p ||g||_p ||h||_p for f, g, h on {0,1}^n, n >= 1, the sums in Z^n."
+    - source: "Inequality (4)"
+      lean: "Kane2017Challenge.inequality4"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "(ab(1-c))^(1/p) + (bc(1-a))^(1/p) + (ca(1-b))^(1/p) <= 1 on [0,1]^3."
+    - source: "Equality cases of (4)"
+      lean: "Kane2017Challenge.inequality4_eq"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "Equality at (0,1,1), (1,0,1), (1,1,0), (2/3,2/3,2/3); the paper prints (0,1,1) twice."
+    - source: "Sharpness of (4)"
+      lean: "Kane2017Challenge.inequality4_sharp"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "At (2/3,2/3,2/3), (4) fails for any exponent larger than p."
+    - source: "Remark 6, the convolution bound"
+      lean: "Kane2017Challenge.remark6_conv"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "For k >= 3 and n >= 1, f_1*...*f_k(1^n) <= prod ||f_j||_(p_k), p_k = log_k(k^k/(k-1)^(k-1))."
+    - source: "Remark 6, partitions into k - 1 parts"
+      lean: "Kane2017Challenge.remark6_sets"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "The tuples (A1, ..., A_(k-1), A) in X^k with A the disjoint union of the A_j number at most |X|^(k/p_k); the paper prints X x X x X."
+    - source: "Theorem 7"
+      lean: "Kane2017Challenge.pE_value"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "log_2 6 = 2.58496..."
+    - source: "Section 2, the trivial bound"
+      lean: "Kane2017Challenge.energy_trivial"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "E(A) <= |A|^3 in an abelian group."
+    - source: "Section 2, finite groups"
+      lean: "Kane2017Challenge.energy_group"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "E(A) = |A|^3 when A is a finite subgroup."
+    - source: "Theorem 7"
+      lean: "Kane2017Challenge.theorem7"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "E(A) <= |A|^(log_2 6) for A a subset of {0,1}^n in Z^n."
+    - source: "Theorem 7, second part"
+      lean: "Kane2017Challenge.theorem7_sharp"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "No smaller exponent works."
+    - source: "Lemma 8"
+      lean: "Kane2017Challenge.lemma8"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "a0^p + 4 (a0 a1)^(p/2) + a1^p <= (a0 + a1)^p for a0, a1 >= 0, p = log_2 6."
+    - source: "Remark 9"
+      lean: "Kane2017Challenge.remark9_l2"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "||f*f||_2 <= ||f||_(4/p)^2 for f on {0,1}^n with complex values, f*f on {0,1,2}^n."
+    - source: "Remark 9"
+      lean: "Kane2017Challenge.remark9_four"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "|sum over a1 + a2 = a3 + a4 of f1 f2 f3 f4| <= prod ||f_i||_(4/p)."
+    - source: "Remark 9"
+      lean: "Kane2017Challenge.remark9_count"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "For A1, ..., A4 subsets of {0,1}^n, the solutions of a1 + a2 = a3 + a4 number at most prod |A_i|^(p/4); the paper prints the A_i as elements."
+    - source: "Compared theorem"
+      lean: "Kane2017Challenge.pK_three"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "p_3 = p ties the exponent of Remark 6 to that of Theorem 1."
+    - source: "Compared theorem"
+      lean: "Kane2017Challenge.conv_one"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "For n = 1 the convolution at 1 is the sum of the three products with one coordinate 1: the left side of (3) that becomes (4)."
+    - source: "Compared theorem"
+      lean: "Kane2017Challenge.energy_cube_one"
+      module: "Kane2017.Challenge"
+      status: "proved"
+      note: "E({0,1}) = 6 in Z, which ties the energy to its value in Theorem 7's sharpness."
+
+acknowledgements: "Mathlib (real powers and logarithms, convexity, compactness, Stirling's formula, Hoelder's and Cauchy-Schwarz inequalities); the collection's lean4-astral-iii, whose Kane-Tao modules were the starting point."
