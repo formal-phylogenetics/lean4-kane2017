@@ -6,13 +6,14 @@ public import Mathlib.Data.Nat.Choose.Central
 public import Mathlib.Data.Nat.Choose.Sum
 
 /-!
-# Kane, Tao 2017: the exponent is sharp
+# Kane, Tao 2017: the exponent is sharp, by elementary bounds
 
-Kane, Tao 2017, Theorem 1, second part: "the exponent `p` cannot be replaced by any larger
-quantity". The source's example: for `n = 3m`, the family `X` of the subsets of `{1, …, n}` of
+The second part of Theorem 1, "the exponent `p` cannot be replaced by any larger quantity", by another
+argument than the paper's, outside the chain of the paper's proofs (the paper's, by Stirling's
+formula, is `Kane2017.theorem1_sharp`). The paper's example: for `n = 3m`, the family `X` of the subsets of `{1, …, n}` of
 size `m` or `2m` has at most `2·C(3m, m)` members, and its triples include the
-`C(3m, m)·C(2m, m)` ones with `|A₁| = |A₂| = m` (choose `A₂`, then `A₁` in its complement). The
-source compares the two counts by Stirling's formula; here by elementary bounds:
+`C(3m, m)·C(2m, m)` ones with `|A₁| = |A₂| = m` (choose `A₂`, then `A₁` in its complement). The two
+counts are compared by elementary bounds:
 `C(3m, m) ≤ (27/4)^m` (a term of `(1/3 + 2/3)^{3m}`), `C(2m, m) ≥ 4^m/(2m + 1)`, and
 `(27/4)^{3/p - 1} = 4`. For `q > p`, `|X|^{3/q} ≤ 2^{3/q}·C(3m, m)·s^m` with
 `s = max(1, (27/4)^{3/q - 1}) < 4`, so the triples outnumber `|X|^{3/q}` as soon as
@@ -26,7 +27,7 @@ namespace Kane2017
 open Finset Filter Topology
 
 /-- `C(3m, m) ≤ (27/4)^m`: the term `k = m` of `(1/3 + 2/3)^{3m}`. -/
-theorem kt_choose_le (m : ℕ) : ((3 * m).choose m : ℝ) ≤ (27 / 4) ^ m := by
+theorem choose_le (m : ℕ) : ((3 * m).choose m : ℝ) ≤ (27 / 4) ^ m := by
   have h := add_pow (1 / 3 : ℝ) (2 / 3) (3 * m)
   rw [show (1 / 3 : ℝ) + 2 / 3 = 1 by norm_num, one_pow] at h
   have hle : (1 / 3 : ℝ) ^ m * (2 / 3) ^ (3 * m - m) * ((3 * m).choose m) ≤ 1 :=
@@ -41,24 +42,24 @@ theorem kt_choose_le (m : ℕ) : ((3 * m).choose m : ℝ) ≤ (27 / 4) ^ m := by
     _ = (27 / 4) ^ m := mul_one _
 
 /-- The sets of size `k` in `Fin n` number `C(n, k)`. -/
-theorem kt_card_filter_card (n k : ℕ) :
+theorem card_filter_card (n k : ℕ) :
     #((univ : Finset (Finset (Fin n))).filter fun A => #A = k) = n.choose k := by
   rw [show ((univ : Finset (Finset (Fin n))).filter fun A => #A = k) = powersetCard k univ by
     ext A; simp, card_powersetCard, card_univ, Fintype.card_fin]
 
 /-- The family of the sets of size `m` or `2m` in `Fin (3m)` has at most `2 C(3m, m)` members. -/
-theorem kt_card_sharp_family_le (m : ℕ) :
+theorem card_sharp_family_le (m : ℕ) :
     #((univ : Finset (Finset (Fin (3 * m)))).filter fun A => #A = m ∨ #A = 2 * m) ≤
       2 * (3 * m).choose m := by
   rw [filter_or]
   refine (card_union_le _ _).trans ?_
-  rw [kt_card_filter_card, kt_card_filter_card, show 2 * m = 3 * m - m by omega,
+  rw [card_filter_card, card_filter_card, show 2 * m = 3 * m - m by omega,
     Nat.choose_symm (by omega)]
   omega
 
 /-- The triples of the family number at least `C(3m, m) C(2m, m)`: choose `A₂` of size `m`, then
 `A₁` of size `m` in its complement. -/
-theorem kt_card_sharp_triples_ge (m : ℕ) :
+theorem card_sharp_triples_ge (m : ℕ) :
     (3 * m).choose m * (2 * m).choose m ≤ #(partitionTriples
       ((univ : Finset (Finset (Fin (3 * m)))).filter fun A => #A = m ∨ #A = 2 * m)) := by
   set S := (univ : Finset (Finset (Fin (3 * m)))).filter fun A => #A = m
@@ -66,7 +67,7 @@ theorem kt_card_sharp_triples_ge (m : ℕ) :
   have hcard : #(S.sigma fun A₂ => powersetCard m A₂ᶜ) = (3 * m).choose m * (2 * m).choose m := by
     rw [card_sigma, sum_congr rfl fun A₂ hA₂ => by
       rw [card_powersetCard, card_compl, Fintype.card_fin, hS A₂ hA₂,
-        show 3 * m - m = 2 * m by omega], sum_const, smul_eq_mul, kt_card_filter_card]
+        show 3 * m - m = 2 * m by omega], sum_const, smul_eq_mul, card_filter_card]
   rw [← hcard]
   refine card_le_card_of_injOn (fun t => (t.2, t.1, t.2 ∪ t.1)) (fun t ht => ?_)
     (fun t ht t' ht' htt => ?_)
@@ -85,18 +86,18 @@ theorem kt_card_sharp_triples_ge (m : ℕ) :
     obtain ⟨rfl, rfl, -⟩ := htt
     rfl
 
-/-- **Sharpness** (`kanetao:sharp`, Kane, Tao 2017, Theorem 1). For every `q > p` there is a finite
-collection `X` of finite sets with `|{(A₁, A₂, A) ∈ X³ : A = A₁ ⊎ A₂}| > |X|^{3/q}`: the source's
+/-- The second part of Theorem 1, by another argument than the paper's, outside the chain of the
+paper's proofs (the paper's, by Stirling's formula, is `theorem1_sharp`). For every `q > p` there is a finite
+collection `X` of finite sets with `|{(A₁, A₂, A) ∈ X³ : A = A₁ ⊎ A₂}| > |X|^{3/q}`: the paper's
 family, the subsets of `{1, …, 3m}` of size `m` or `2m`, which has at most `2 C(3m, m)` members
-(`kt_card_sharp_family_le`) and at least `C(3m, m) C(2m, m)` triples (`kt_card_sharp_triples_ge`), for a
-large `m`. Departure from the paper: Kane and Tao compare the two counts by Stirling's formula; the
-proof compares them by the binomial bounds `C(3m, m) ≤ (27/4)^m` (`kt_choose_le`) and
+(`card_sharp_family_le`) and at least `C(3m, m) C(2m, m)` triples (`card_sharp_triples_ge`), for a
+large `m`. The two counts are compared by the binomial bounds `C(3m, m) ≤ (27/4)^m` (`choose_le`) and
 `C(2m, m) ≥ 4^m/(2m + 1)`, with `(27/4)^{3/p - 1} = 4`. -/
-theorem sharp {q : ℝ} (hq : p < q) :
+theorem theorem1_sharp_elementary {q : ℝ} (hq : p < q) :
     ∃ m : ℕ, (#(partitionTriples
       ((univ : Finset (Finset (Fin (3 * m)))).filter fun A => #A = m ∨ #A = 2 * m)) : ℝ) >
       (#((univ : Finset (Finset (Fin (3 * m)))).filter fun A => #A = m ∨ #A = 2 * m) : ℝ) ^ (3 / q) := by
-  have hp0 := kt_p_pos
+  have hp0 := p_pos
   have hq0 : 0 < q := by linarith
   set e := 3 / q - 1 with he
   set s : ℝ := max 1 ((27 / 4 : ℝ) ^ e) with hs
@@ -110,7 +111,7 @@ theorem sharp {q : ℝ} (hq : p < q) :
           Real.rpow_lt_rpow_of_exponent_lt (by norm_num) h1
       _ = 4 := by
         have h27 : (27 / 4 : ℝ) ^ (3 / p) = 27 := by
-          rw [← kt_three_rpow_p, ← Real.rpow_mul (by norm_num), mul_div_cancel₀ (3 : ℝ) hp0.ne']
+          rw [← three_rpow_p, ← Real.rpow_mul (by norm_num), mul_div_cancel₀ (3 : ℝ) hp0.ne']
           norm_num
         rw [Real.rpow_sub (by norm_num), Real.rpow_one, h27]
         norm_num
@@ -138,12 +139,12 @@ theorem sharp {q : ℝ} (hq : p < q) :
     rw [Nat.centralBinom_eq_two_mul_choose] at this
     exact_mod_cast this
   have hX : (#((univ : Finset (Finset (Fin (3 * m)))).filter fun A => #A = m ∨ #A = 2 * m) : ℝ) ≤
-      2 * (((3 * m).choose m : ℕ) : ℝ) := by exact_mod_cast kt_card_sharp_family_le m
+      2 * (((3 * m).choose m : ℕ) : ℝ) := by exact_mod_cast card_sharp_family_le m
   have hT : (((3 * m).choose m : ℕ) : ℝ) * (((2 * m).choose m : ℕ) : ℝ) ≤ (#(partitionTriples
       ((univ : Finset (Finset (Fin (3 * m)))).filter fun A => #A = m ∨ #A = 2 * m)) : ℝ) := by
-    exact_mod_cast kt_card_sharp_triples_ge m
+    exact_mod_cast card_sharp_triples_ge m
   have hC1 : 1 ≤ (((3 * m).choose m : ℕ) : ℝ) := Nat.one_le_cast.2 (Nat.choose_pos (by omega))
-  have hCup := kt_choose_le m
+  have hCup := choose_le m
   set C : ℝ := (((3 * m).choose m : ℕ) : ℝ)
   set B : ℝ := (((2 * m).choose m : ℕ) : ℝ)
   -- `C^e ≤ s^m`

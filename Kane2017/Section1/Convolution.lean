@@ -1,14 +1,14 @@
 module
 
-public import Kane2017.Section1.OneDim
+public import Kane2017.Section1.OneDimPaper
 public import Mathlib.Logic.Equiv.Fintype
 
 /-!
 # Kane, Tao 2017: the convolution estimate
 
-Kane, Tao 2017, Theorem 2: for functions `f, g, h : {0,1}ⁿ → ℝ`,
-`f * g * h (1ⁿ) ≤ ‖f‖_{ℓᵖ} ‖g‖_{ℓᵖ} ‖h‖_{ℓᵖ}`, `p = log₃(27/4)`; proved, as in the source, by
-induction on the dimension (their Proposition: the estimate for `n₁` and for `n₂` gives it for
+Theorem 2: for functions `f, g, h : {0,1}ⁿ → ℝ`,
+`f * g * h (1ⁿ) ≤ ‖f‖_{ℓᵖ} ‖g‖_{ℓᵖ} ‖h‖_{ℓᵖ}`, `p = log₃(27/4)`; proved, as in the paper, by
+induction on the dimension (Proposition 5: the estimate for `n₁` and for `n₂` gives it for
 `n₁ + n₂`), from the case `n = 1`, which is the one-dimensional inequality after normalizing the
 norms. Here `{0,1}ⁿ` is the set of subsets of a finite set of coordinates `ι`, and the dimension
 `n₁ + n₂` is the disjoint union `ι ⊕ κ`.
@@ -26,11 +26,11 @@ def ConvEstimate (ι : Type*) [Fintype ι] [DecidableEq ι] : Prop :=
 
 /-- The case `n = 1` for nonnegative values: dividing by the norms reduces it to the
 one-dimensional inequality. -/
-theorem kt_unit_bound {u₀ u₁ v₀ v₁ w₀ w₁ : ℝ} (hu₀ : 0 ≤ u₀) (hu₁ : 0 ≤ u₁) (hv₀ : 0 ≤ v₀)
+theorem unit_bound {u₀ u₁ v₀ v₁ w₀ w₁ : ℝ} (hu₀ : 0 ≤ u₀) (hu₁ : 0 ≤ u₁) (hv₀ : 0 ≤ v₀)
     (hv₁ : 0 ≤ v₁) (hw₀ : 0 ≤ w₀) (hw₁ : 0 ≤ w₁) :
     u₁ * v₀ * w₀ + u₀ * v₁ * w₀ + u₀ * v₀ * w₁ ≤
       (u₀ ^ p + u₁ ^ p) ^ (1 / p) * (v₀ ^ p + v₁ ^ p) ^ (1 / p) * (w₀ ^ p + w₁ ^ p) ^ (1 / p) := by
-  have hp0 := kt_p_pos
+  have hp0 := p_pos
   have hrhs : 0 ≤ (u₀ ^ p + u₁ ^ p) ^ (1 / p) * (v₀ ^ p + v₁ ^ p) ^ (1 / p) *
       (w₀ ^ p + w₁ ^ p) ^ (1 / p) := by positivity
   -- a vanishing norm makes both sides vanish
@@ -63,7 +63,7 @@ theorem kt_unit_bound {u₀ u₁ v₀ v₁ w₀ w₁ : ℝ} (hu₀ : 0 ≤ u₀)
   have hU' : 0 < U ^ (1 / p) := Real.rpow_pos_of_pos hU _
   have hV' : 0 < V ^ (1 / p) := Real.rpow_pos_of_pos hV _
   have hW' : 0 < W ^ (1 / p) := Real.rpow_pos_of_pos hW _
-  have key := one_dim (a := u₀ ^ p / U) (b := v₀ ^ p / V) (c := w₀ ^ p / W)
+  have key := inequality4 (a := u₀ ^ p / U) (b := v₀ ^ p / V) (c := w₀ ^ p / W)
     (by positivity) (div_le_one_of_le₀ (by linarith [Real.rpow_nonneg hu₁ p]) hU.le)
     (by positivity) (div_le_one_of_le₀ (by linarith [Real.rpow_nonneg hv₁ p]) hV.le)
     (by positivity) (div_le_one_of_le₀ (by linarith [Real.rpow_nonneg hw₁ p]) hW.le)
@@ -87,14 +87,17 @@ theorem kt_unit_bound {u₀ u₁ v₀ v₁ w₀ w₁ : ℝ} (hu₀ : 0 ≤ u₀)
   rw [e]
   positivity
 
-/-- **The case `n = 1`** (`kanetao:n1`, Kane, Tao 2017, Section 1). -/
+/-- **The case `n = 1`** (`n1`): normalizing the norms, (3) for `n = 1` is inequality (4). The paper
+writes `f(0) = a^{1/p}`, `f(1) = (1 - a)^{1/p}`, which takes `f, g, h ≥ 0` with non-zero norms; the proof
+passes to `|f|`, `|g|`, `|h|` (`f * g * h (1) ≤ |f| * |g| * |h| (1)`, the norms unchanged), and a zero norm
+makes both sides vanish (`unit_bound`). -/
 theorem convEstimate_unit : ConvEstimate Unit := by
   intro f g h
   have hU : (univ : Finset (Finset Unit)) = {∅, {()}} := by decide
   have hne : (∅ : Finset Unit) ≠ {()} := by decide
   have hab : ∀ x y z : ℝ, x * y * z ≤ |x| * |y| * |z| := fun x y z => by
     rw [← abs_mul, ← abs_mul]; exact le_abs_self _
-  have key := kt_unit_bound (abs_nonneg (f ∅)) (abs_nonneg (f {()})) (abs_nonneg (g ∅))
+  have key := unit_bound (abs_nonneg (f ∅)) (abs_nonneg (f {()})) (abs_nonneg (g ∅))
     (abs_nonneg (g {()})) (abs_nonneg (h ∅)) (abs_nonneg (h {()}))
   rw [one_div] at key
   simp (config := {decide := true}) only [conv, lpNorm, hU, sum_pair hne, one_div,
@@ -102,7 +105,7 @@ theorem convEstimate_unit : ConvEstimate Unit := by
   linarith [hab (f ∅) (g ∅) (h {()}), hab (f ∅) (g {()}) (h ∅), hab (f {()}) (g ∅) (h ∅)]
 
 /-- The covering condition on `ι ⊕ κ` splits into the conditions on `ι` and on `κ`. -/
-theorem kt_cond_disjSum {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+theorem cond_disjSum {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (x₁ y₁ z₁ : Finset ι) (x₂ y₂ z₂ : Finset κ) :
     (Disjoint (x₁.disjSum x₂) (y₁.disjSum y₂) ∧ Disjoint (x₁.disjSum x₂) (z₁.disjSum z₂) ∧
       Disjoint (y₁.disjSum y₂) (z₁.disjSum z₂) ∧
@@ -114,31 +117,31 @@ theorem kt_cond_disjSum {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype �
   tauto
 
 /-- The slices `f_{x₁}(x₂) = f(x₁ ⊎ x₂)` of a function on `{0,1}^{ι ⊕ κ}`. -/
-def kt_slice {ι κ : Type*} (F : Finset (ι ⊕ κ) → ℝ) (x₁ : Finset ι) : Finset κ → ℝ :=
+def slice {ι κ : Type*} (F : Finset (ι ⊕ κ) → ℝ) (x₁ : Finset ι) : Finset κ → ℝ :=
   fun x₂ => F (x₁.disjSum x₂)
 
 /-- The `ℓᵖ` norm of the norms of the slices is the `ℓᵖ` norm. -/
-theorem kt_lpNorm_slice {ι κ : Type*} [Fintype ι] [Fintype κ] (F : Finset (ι ⊕ κ) → ℝ) :
-    lpNorm p (fun x₁ => lpNorm p (kt_slice F x₁)) = lpNorm p F := by
-  have hp0 := kt_p_pos
+theorem lpNorm_slice {ι κ : Type*} [Fintype ι] [Fintype κ] (F : Finset (ι ⊕ κ) → ℝ) :
+    lpNorm p (fun x₁ => lpNorm p (slice F x₁)) = lpNorm p F := by
+  have hp0 := p_pos
   unfold lpNorm
   congr 1
-  have h1 : ∀ x₁ : Finset ι, |(∑ x₂, |kt_slice F x₁ x₂| ^ p) ^ (1 / p)| ^ p =
-      ∑ x₂, |kt_slice F x₁ x₂| ^ p := by
+  have h1 : ∀ x₁ : Finset ι, |(∑ x₂, |slice F x₁ x₂| ^ p) ^ (1 / p)| ^ p =
+      ∑ x₂, |slice F x₁ x₂| ^ p := by
     intro x₁
-    have hs : 0 ≤ ∑ x₂, |kt_slice F x₁ x₂| ^ p := by positivity
+    have hs : 0 ≤ ∑ x₂, |slice F x₁ x₂| ^ p := by positivity
     rw [abs_of_nonneg (by positivity), one_div, Real.rpow_inv_rpow hs hp0.ne']
   simp only [h1]
-  rw [← Fintype.sum_prod_type (fun q : Finset ι × Finset κ => |kt_slice F q.1 q.2| ^ p)]
+  rw [← Fintype.sum_prod_type (fun q : Finset ι × Finset κ => |slice F q.1 q.2| ^ p)]
   exact Fintype.sum_equiv Finset.sumEquiv.symm.toEquiv _ _ fun q => rfl
 
 /-- **The splitting of the convolution**: on `ι ⊕ κ`,
 `f * g * h (1) = ∑_{x₁ + y₁ + z₁ = 1} f_{x₁} * g_{y₁} * h_{z₁} (1)`. -/
-theorem kt_conv_sum {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+theorem conv_sum {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (f g h : Finset (ι ⊕ κ) → ℝ) :
     conv f g h = ∑ x₁ : Finset ι, ∑ y₁ : Finset ι, ∑ z₁ : Finset ι,
       if Disjoint x₁ y₁ ∧ Disjoint x₁ z₁ ∧ Disjoint y₁ z₁ ∧ x₁ ∪ y₁ ∪ z₁ = univ then
-        conv (kt_slice f x₁) (kt_slice g y₁) (kt_slice h z₁) else 0 := by
+        conv (slice f x₁) (slice g y₁) (slice h z₁) else 0 := by
   let Φ : (Finset ι × Finset ι × Finset ι) × (Finset κ × Finset κ × Finset κ) ≃
       Finset (ι ⊕ κ) × Finset (ι ⊕ κ) × Finset (ι ⊕ κ) :=
     { toFun := fun u => (u.1.1.disjSum u.2.1, u.1.2.1.disjSum u.2.2.1, u.1.2.2.disjSum u.2.2.2)
@@ -154,20 +157,20 @@ theorem kt_conv_sum {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [
   simp only [Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun x₁ _ => Finset.sum_congr rfl fun y₁ _ =>
     Finset.sum_congr rfl fun z₁ _ => ?_
-  simp only [Φ, Equiv.coe_fn_mk, kt_cond_disjSum, conv, kt_slice]
+  simp only [Φ, Equiv.coe_fn_mk, cond_disjSum, conv, slice]
   split_ifs with hc
   · simp only [hc, true_and]
   · simp only [hc, false_and, ↓reduceIte, Finset.sum_const_zero]
 
-/-- **The tensorization** (`kanetao:prop`, Kane, Tao 2017, Proposition): the estimate for `n₁` and
+/-- **Proposition 5** (`prop:tensor`): the estimate for `n₁` and
 for `n₂` gives it for `n₁ + n₂`. -/
 theorem convEstimate_sum {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (hι : ConvEstimate ι) (hκ : ConvEstimate κ) : ConvEstimate (ι ⊕ κ) := by
   intro f g h
   calc conv f g h
-      ≤ conv (fun x₁ => lpNorm p (kt_slice f x₁)) (fun y₁ => lpNorm p (kt_slice g y₁))
-          (fun z₁ => lpNorm p (kt_slice h z₁)) := by
-        rw [kt_conv_sum]
+      ≤ conv (fun x₁ => lpNorm p (slice f x₁)) (fun y₁ => lpNorm p (slice g y₁))
+          (fun z₁ => lpNorm p (slice h z₁)) := by
+        rw [conv_sum]
         unfold conv
         refine Finset.sum_le_sum fun x₁ _ => Finset.sum_le_sum fun y₁ _ =>
           Finset.sum_le_sum fun z₁ _ => ?_
@@ -176,7 +179,7 @@ theorem convEstimate_sum {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype 
         · exact le_rfl
     _ ≤ _ := hι _ _ _
     _ = lpNorm p f * lpNorm p g * lpNorm p h := by
-        rw [kt_lpNorm_slice, kt_lpNorm_slice, kt_lpNorm_slice]
+        rw [lpNorm_slice, lpNorm_slice, lpNorm_slice]
 
 /-- The estimate transfers along a bijection of the coordinates. -/
 theorem ConvEstimate.of_equiv {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
@@ -204,9 +207,9 @@ theorem ConvEstimate.of_equiv {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fin
   exact h _ _ _
 
 /-- The case `n = 0`: `conv f g h = f(∅) g(∅) h(∅)` and `‖f‖_{ℓᵖ} = |f(∅)|`. -/
-theorem kt_convEstimate_fin_zero : ConvEstimate (Fin 0) := by
+theorem convEstimate_fin_zero : ConvEstimate (Fin 0) := by
   intro f g h
-  have hp0 := kt_p_pos
+  have hp0 := p_pos
   have hU : (univ : Finset (Finset (Fin 0))) = {∅} := by decide
   have hn : ∀ F : Finset (Fin 0) → ℝ, lpNorm p F = |F ∅| := fun F => by
     rw [lpNorm, hU, sum_singleton, one_div, Real.rpow_rpow_inv (abs_nonneg _) hp0.ne']
@@ -216,14 +219,14 @@ theorem kt_convEstimate_fin_zero : ConvEstimate (Fin 0) := by
   rw [← abs_mul, ← abs_mul]
   exact le_abs_self _
 
-/-- **Theorem 2, the convolution estimate** (`kanetao:thm2`, Kane, Tao 2017, Theorem 2). For a
-finite set of coordinates `ι` (any `n ≥ 0`; the source states `n ≥ 1`) and functions
+/-- **Theorem 2 on the subsets of `ι`** (`conv:subsets`). For a
+finite set of coordinates `ι` (any `n ≥ 0`; the paper states `n ≥ 1`) and functions
 `f, g, h : {0,1}^ι → ℝ`, `f * g * h (1ⁿ) ≤ ‖f‖_{ℓᵖ} ‖g‖_{ℓᵖ} ‖h‖_{ℓᵖ}`. -/
 theorem theorem2 (ι : Type*) [Fintype ι] [DecidableEq ι] : ConvEstimate ι := by
   have hfin : ∀ n : ℕ, ConvEstimate (Fin n) := by
     intro n
     induction n with
-    | zero => exact kt_convEstimate_fin_zero
+    | zero => exact convEstimate_fin_zero
     | succ n ih =>
       exact ConvEstimate.of_equiv
         ((Equiv.sumCongr (Equiv.refl _) finOneEquiv.symm).trans finSumFinEquiv)

@@ -4,15 +4,15 @@ public import Kane2017.Section1.Convolution
 public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
-# Kane, Tao 2017: the bound on partitioning clusters
+# Kane, Tao 2017: Theorem 1 for subsets of a finite set
 
-Kane, Tao 2017, Theorem 1: for a finite collection `X` of sets,
+Theorem 1: for a finite collection `X` of sets,
 `|{(A₁, A₂, A) ∈ X³ : A = A₁ ⊎ A₂}| ≤ |X|^{3/p}`, `p = log₃(27/4)`, `3/p = 1.72598…`, improving the
-trivial bound `|X|²`. Proved as in the source: with the sets inside a finite set `ι` of
+trivial bound `|X|²`, for collections of finite sets. Proved as in the paper: with the sets inside a finite set `ι` of
 coordinates (here the union of the members of `X`), the indicator functions
 `f = g = 1_{x ∈ X}` and `h = 1_{ι - z ∈ X}` have `ℓᵖ` norms `|X|^{1/p}`, and `f * g * h (1ⁿ)` counts
-the triples; Theorem 2 gives the bound. ASTRAL-III uses the theorem for clusters, finite sets of
-species; it is stated for finite sets.
+the triples; Theorem 2 gives the bound. `Kane2017.Section1.Clusters` reduces arbitrary sets to
+these.
 -/
 
 @[expose] public noncomputable section
@@ -23,7 +23,7 @@ open Finset
 
 variable {α : Type*} [DecidableEq α]
 
-/-- **The trivial bound** (`kanetao:trivial`, Kane, Tao 2017, (2)): the pair `(A₁, A₂)` determines
+/-- The trivial bound (2) for finite sets: the pair `(A₁, A₂)` determines
 `A`. -/
 theorem trivial_bound (X : Finset (Finset α)) : #(partitionTriples X) ≤ #X ^ 2 := by
   rw [sq, ← card_product]
@@ -41,7 +41,7 @@ theorem trivial_bound (X : Finset (Finset α)) : #(partitionTriples X) ≤ #X ^ 
 
 /-- Given `x` and `y`, the only `z` with `x + y + z = 1` is the complement of `x ∪ y`, and it
 qualifies when `x` and `y` are disjoint. -/
-theorem kt_cond_iff_compl {ι : Type*} [Fintype ι] [DecidableEq ι] (x y z : Finset ι) :
+theorem cond_iff_compl {ι : Type*} [Fintype ι] [DecidableEq ι] (x y z : Finset ι) :
     (Disjoint x y ∧ Disjoint x z ∧ Disjoint y z ∧ x ∪ y ∪ z = univ) ↔
       (Disjoint x y ∧ z = (x ∪ y)ᶜ) := by
   simp only [disjoint_left, Finset.ext_iff, mem_union, mem_compl, mem_univ, iff_true]
@@ -66,7 +66,7 @@ theorem kt_cond_iff_compl {ι : Type*} [Fintype ι] [DecidableEq ι] (x y z : Fi
 
 /-- With `f = g = 1_Y` and `h(z) = 1_{zᶜ ∈ Y}`, the convolution counts the disjoint pairs
 `(x, y) ∈ Y × Y` with `x ∪ y ∈ Y`. -/
-theorem kt_conv_indicator {ι : Type*} [Fintype ι] [DecidableEq ι] (Y : Finset (Finset ι)) :
+theorem conv_indicator {ι : Type*} [Fintype ι] [DecidableEq ι] (Y : Finset (Finset ι)) :
     conv (fun x => if x ∈ Y then (1 : ℝ) else 0) (fun y => if y ∈ Y then (1 : ℝ) else 0)
       (fun z => if zᶜ ∈ Y then (1 : ℝ) else 0) =
       #((univ : Finset (Finset ι × Finset ι)).filter
@@ -77,7 +77,7 @@ theorem kt_conv_indicator {ι : Type*} [Fintype ι] [DecidableEq ι] (Y : Finset
           (if zᶜ ∈ Y then (1 : ℝ) else 0) else 0) =
       if Disjoint x y ∧ x ∈ Y ∧ y ∈ Y ∧ x ∪ y ∈ Y then 1 else 0 := by
     intro x y
-    simp only [kt_cond_iff_compl]
+    simp only [cond_iff_compl]
     rw [Fintype.sum_eq_single (x ∪ y)ᶜ fun z hz => ite_eq_right_iff.2 fun h => absurd h.2 hz]
     simp only [compl_compl, and_true]
     by_cases h1 : Disjoint x y <;> by_cases h2 : x ∈ Y <;> by_cases h3 : y ∈ Y <;>
@@ -88,10 +88,10 @@ theorem kt_conv_indicator {ι : Type*} [Fintype ι] [DecidableEq ι] (Y : Finset
     if Disjoint q.1 q.2 ∧ q.1 ∈ Y ∧ q.2 ∈ Y ∧ q.1 ∪ q.2 ∈ Y then (1 : ℝ) else 0), sum_boole]
 
 /-- The `ℓᵖ` norm of an indicator function `1_Y` is `|Y|^{1/p}`, also for `z ↦ 1_{zᶜ ∈ Y}`. -/
-theorem kt_lpNorm_indicator {ι : Type*} [Fintype ι] [DecidableEq ι] (Y : Finset (Finset ι)) :
+theorem lpNorm_indicator {ι : Type*} [Fintype ι] [DecidableEq ι] (Y : Finset (Finset ι)) :
     lpNorm p (fun x => if x ∈ Y then (1 : ℝ) else 0) = (#Y : ℝ) ^ (1 / p) ∧
       lpNorm p (fun z => if zᶜ ∈ Y then (1 : ℝ) else 0) = (#Y : ℝ) ^ (1 / p) := by
-  have hp0 := kt_p_pos
+  have hp0 := p_pos
   have hind : ∀ (P : Prop) [Decidable P],
       |(if P then (1 : ℝ) else 0)| ^ p = if P then 1 else 0 := by
     intro P _
@@ -106,7 +106,7 @@ theorem kt_lpNorm_indicator {ι : Type*} [Fintype ι] [DecidableEq ι] (Y : Fins
 
 /-- For `X` a collection of subsets of `U`, the members of `X` as subsets of the coordinates `U`
 are as many as `X`. -/
-theorem kt_card_image_subtype (X : Finset (Finset α)) (U : Finset α) (hXU : ∀ A ∈ X, A ⊆ U) :
+theorem card_image_subtype (X : Finset (Finset α)) (U : Finset α) (hXU : ∀ A ∈ X, A ⊆ U) :
     #(X.image fun A => A.subtype (· ∈ U)) = #X :=
   card_image_of_injOn fun A hA B hB h => by
     rw [← subtype_map_of_mem (p := (· ∈ U)) fun x hx => hXU A hA hx,
@@ -115,7 +115,7 @@ theorem kt_card_image_subtype (X : Finset (Finset α)) (U : Finset α) (hXU : �
 
 /-- For `X` a collection of subsets of `U`, the triples of `X` correspond to the disjoint pairs
 `(x, y)` of `Y`, the members of `X` as subsets of the coordinates `U`, with `x ∪ y ∈ Y`. -/
-theorem kt_card_partitionTriples (X : Finset (Finset α)) (U : Finset α) (hXU : ∀ A ∈ X, A ⊆ U) :
+theorem card_partitionTriples (X : Finset (Finset α)) (U : Finset α) (hXU : ∀ A ∈ X, A ⊆ U) :
     #(partitionTriples X) = #((univ : Finset (Finset U × Finset U)).filter
       fun q => Disjoint q.1 q.2 ∧ q.1 ∈ X.image (fun A => A.subtype (· ∈ U)) ∧
         q.2 ∈ X.image (fun A => A.subtype (· ∈ U)) ∧
@@ -171,16 +171,17 @@ theorem kt_card_partitionTriples (X : Finset (Finset α)) (U : Finset α) (hXU :
   · rintro ⟨x, y⟩ _
     simp only [hφψ]
 
-/-- **Theorem 1** (`kanetao:thm1`, Kane, Tao 2017, Theorem 1). For a finite collection `X` of
+/-- **Theorem 1 for subsets of a finite set** (`main:indicator`): with the sets inside a finite set of
+coordinates, the indicator functions of the paper give, by Theorem 2, for a finite collection `X` of
 finite sets, `|{(A₁, A₂, A) ∈ X³ : A = A₁ ⊎ A₂}| ≤ |X|^{3/p}`, `p = log₃(27/4)`. -/
-theorem theorem1 (X : Finset (Finset α)) : (#(partitionTriples X) : ℝ) ≤ (#X : ℝ) ^ (3 / p) := by
+theorem theorem1_finset (X : Finset (Finset α)) : (#(partitionTriples X) : ℝ) ≤ (#X : ℝ) ^ (3 / p) := by
   set U : Finset α := X.sup id with hU
   have hXU : ∀ A ∈ X, A ⊆ U := fun A hA => le_sup (f := id) hA
   set Y := X.image fun A => A.subtype (· ∈ U) with hY
   have h := theorem2 U (fun x => if x ∈ Y then (1 : ℝ) else 0)
     (fun y => if y ∈ Y then (1 : ℝ) else 0) (fun z => if zᶜ ∈ Y then (1 : ℝ) else 0)
-  rw [kt_conv_indicator, (kt_lpNorm_indicator Y).1, (kt_lpNorm_indicator Y).2,
-    kt_card_image_subtype X U hXU, ← kt_card_partitionTriples X U hXU] at h
+  rw [conv_indicator, (lpNorm_indicator Y).1, (lpNorm_indicator Y).2,
+    card_image_subtype X U hXU, ← card_partitionTriples X U hXU] at h
   have h3 : (#X : ℝ) ^ (3 / p) = ((#X : ℝ) ^ (1 / p)) ^ (3 : ℕ) := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul (Nat.cast_nonneg _)]
     congr 1
@@ -190,7 +191,7 @@ theorem theorem1 (X : Finset (Finset α)) : (#(partitionTriples X) : ℝ) ≤ (#
   linarith [show ((#X : ℝ) ^ (1 / p)) ^ (3 : ℕ) =
     (#X : ℝ) ^ (1 / p) * (#X : ℝ) ^ (1 / p) * (#X : ℝ) ^ (1 / p) by ring]
 
-/-- `3/p = 1.72598…` (`kanetao:exponent`, Kane, Tao 2017, after Theorem 1): it lies between
+/-- `3/p = 1.72598…`, coarsely: it lies between
 `1.7259` and `1.726`, and `p` lies between `1.738` and `1.7382`. -/
 theorem three_div_p_bounds : 1.7259 < 3 / p ∧ 3 / p < 1.726 ∧ 1.738 < p ∧ p < 1.7382 := by
   have h2a := Real.log_two_gt_d9
@@ -198,10 +199,10 @@ theorem three_div_p_bounds : 1.7259 < 3 / p ∧ 3 / p < 1.726 ∧ 1.738 < p ∧ 
   have h3a := Real.log_three_gt_d9
   have h3b := Real.log_three_lt_d9
   have hl : p * Real.log 3 = 3 * Real.log 3 - 2 * Real.log 2 := by
-    rw [kt_p_mul_log_three, show (27 / 4 : ℝ) = 3 ^ 3 / 2 ^ 2 by norm_num,
+    rw [p_mul_log_three, show (27 / 4 : ℝ) = 3 ^ 3 / 2 ^ 2 by norm_num,
       Real.log_div (by norm_num) (by norm_num), Real.log_pow, Real.log_pow]
     push_cast; ring
-  have hp0 := kt_p_pos
+  have hp0 := p_pos
   have hlo : 1.73813 < p := by
     by_contra h
     have := mul_le_mul_of_nonneg_right (not_lt.1 h) (by linarith : (0 : ℝ) ≤ Real.log 3)

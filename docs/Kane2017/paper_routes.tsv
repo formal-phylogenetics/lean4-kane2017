@@ -1,0 +1,106 @@
+# The routes of the proofs of Kane, Tao, "A bound on partitioning clusters", Electron. J. Combin. 24(2) (2017), #P2.31
+# (arXiv:1702.00912v2): which results each proof uses. Columns: label, environment, the paper proves it (1/0),
+# results used. The TeX labels are kept (main, conv, elem, energy, and the equations aaa, aaa-triv, po, abc, bcp, xyz,
+# fpx, xyo, up, x1); the other rows are written by hand, with labels named after their place: claims of the running
+# text, remarks (rem:…), the steps of the proof of (4) (abc:…), of Remark 6's sketch (rem:k:…) and of Lemma 8
+# (elem:…). Cited results carry the label of their source (young, stirling). Every label appears in the docstring of a
+# Lean result.
+p:value	claim	0
+main	theorem	1	main:finite,main:indicator
+main:indicator	claim	1	conv:subsets
+main:finite	claim	1	main:cells
+main:cells	claim	1
+main:sharp	claim	1	sharp:card,sharp:count,sharp:asym
+sharp:count	claim	1	sharp:splits
+sharp:card	claim	1
+sharp:splits	claim	1
+sharp:asym	claim	1	sharp:card,sharp:count,stirling
+aaa-triv	equation	1
+astral:pairs	claim	1	main
+conv	theorem	1	conv:subsets
+conv:subsets	claim	1	prop:tensor,n1
+rem:young	remark	1	young
+rem:young:lt	remark	0	rem:young
+rem:young:triv	remark	0	rem:young
+rem:three	remark	1	main:finite,conv:subsets
+prop:tensor	proposition	1
+n1	claim	1	abc
+abc	equation	1	abc:large,fpx:rewrite,xyz,fpx,xyo,fpx:crit
+abc:eq	claim	0
+abc:sharp	claim	1
+abc:face0	claim	1
+abc:corner	claim	1	abc:corner:le,abc:corner:prod,abc:corner:concave,abc:corner:amgm
+abc:corner:le	claim	1
+abc:corner:prod	claim	1
+abc:corner:concave	claim	1
+abc:corner:amgm	claim	1
+abc:small	claim	1	abc:face0,abc:corner
+bcp	equation	1	bcp:cs
+bcp:cs	claim	1
+abc:large	claim	1	abc:small,bcp
+abc:rewrite	claim	1
+f:pos	claim	1
+xyz	equation	1
+fpx	equation	1
+fpx:rewrite	claim	1	abc:rewrite
+fpx:crit	claim	1	phi:shape,up,crit:values,crit:first,crit:second
+xyo	equation	1	xyo:deriv
+xyo:deriv	claim	1
+phi:shape	claim	1	phi:anti,phi:mono
+phi:anti	claim	1
+phi:mono	claim	1
+up	equation	1
+up:roots	claim	1	up:convex,up:values,up:large
+up:convex	claim	1
+up:values	claim	1
+up:large	claim	1
+up:value	claim	0
+crit:values	claim	1	up,up:roots
+crit:first	claim	1
+crit:first:value	claim	0
+crit:second	claim	0	up:value
+rem:k	remark	1	rem:k:tensor,rem:k:n1,rem:k:onedim
+rem:k:sets	remark	1	rem:k,main:finite
+rem:k:p	claim	0
+rem:k:tensor	claim	1	prop:tensor
+rem:k:n1	claim	1
+rem:k:onedim	claim	1	rem:k:boundary,rem:k:rewrite,rem:k:crit,rem:k:twovalues,rem:k:system,rem:k:dvdu,rem:k:d2vdu2,rem:k:two,rem:k:zero,rem:k:localmin,rem:k:pos
+rem:k:boundary	claim	1
+rem:k:rewrite	claim	1	abc:rewrite
+rem:k:crit	claim	1	xyo
+rem:k:twovalues	claim	1	phi:shape
+rem:k:system	claim	1
+rem:k:dvdu	claim	1
+rem:k:d2vdu2	claim	1
+rem:k:d2vdu2:false	claim	0
+rem:k:two	claim	1	rem:k:d2vdu2
+rem:k:zero	claim	1
+rem:k:localmin	claim	1	rem:k:p
+rem:k:pos	claim	1	rem:k:localmin,rem:k:two
+energy:p	claim	0
+energy:triv	claim	1
+energy:group	claim	0
+energy	theorem	1	energy:split,energy:cs,elem
+energy:sharp	claim	1	energy:cube
+energy:cube	claim	1
+energy:split	claim	1
+energy:cs	claim	1
+elem	lemma	1	elem:scale,elem:zero,elem:one,x1,elem:concave,elem:roots,elem:value
+elem:scale	claim	1
+elem:zero	claim	1
+elem:one	claim	1	elem:one:derivs,elem:one:values
+elem:one:derivs	claim	1
+elem:one:values	claim	0
+x1	equation	1
+elem:concave	claim	1	elem:d2,elem:false
+elem:d2	claim	1
+elem:false	claim	0
+elem:bracket	claim	0
+elem:roots	claim	1	elem:concave
+elem:value	claim	0
+rem:l2	remark	1	rem:l2:split
+rem:l2:split	claim	1	energy:cs,elem
+rem:l2:four	remark	1	rem:l2
+rem:l2:count	remark	1	rem:l2:four
+young	cited	0
+stirling	cited	0
