@@ -257,7 +257,10 @@ private theorem sets_unitK_bound {k : ℕ} (hp : 0 < pK k)
   exact key
 
 /-- (`rem:k:n1`) The case `n = 1`: normalizing the norms, the estimate for one coordinate is the
-one-dimensional inequality. -/
+one-dimensional inequality. As for `k = 3` (`convEstimate_unit`), the normalization
+`fⱼ(0) = aⱼ^{1/p}`, `fⱼ(1) = (1 - aⱼ)^{1/p}` takes nonnegative functions with nonzero norms; the
+proof passes to `|fⱼ|` (the convolution can only grow, the norms are unchanged), and a zero norm
+makes both sides vanish. -/
 theorem convKEstimate_unit_of {k : ℕ} (hk : 2 ≤ k)
     (h : ∀ a : Fin k → ℝ, (∀ j, 0 ≤ a j ∧ a j ≤ 1) → lhsK k a ≤ 1) : ConvKEstimate k (pK k) Unit := by
   intro f
