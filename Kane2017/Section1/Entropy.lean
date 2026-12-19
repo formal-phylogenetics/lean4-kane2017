@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.Analysis.Convex.Deriv
+public import Phylogenetics.ForMathlib.Analysis.SpecialFunctions.GibbsInequality
 
 /-!
 # Kane, Tao 2017: an entropy inequality on the simplex
@@ -304,22 +305,12 @@ theorem ent_psi_sum_nonneg {c : ℝ} (hc1 : 1 / 2 ≤ c) (hc2 : c < 1)
     | linarith [ent_psi_sum_nonneg_of_le (x := z) (y := y) (z := x) hc1 hc2 hc3 (by assumption)
         (by assumption) (by assumption) (by linarith)]
 
-/-- `q log b ≤ q log q + b - q` for `q ≥ 0`, `b > 0` (from `log x ≤ x - 1`). -/
-theorem ent_mul_log_le {q b : ℝ} (hq : 0 ≤ q) (hb : 0 < b) : q * log b ≤ q * log q + b - q := by
-  rcases eq_or_lt_of_le hq with rfl | hq0
-  · simp; linarith
-  · have h := log_le_sub_one_of_pos (div_pos hb hq0)
-    rw [log_div hb.ne' hq0.ne'] at h
-    have h2 := mul_le_mul_of_nonneg_left h hq
-    have h3 : q * (b / q - 1) = b - q := by field_simp
-    nlinarith
-
 /-- **The binary Gibbs inequality**: `(1 - q) log a + q log(1 - a) ≤ q log q + (1 - q) log(1 - q)`
 for `q ∈ [0, 1]`, `a ∈ (0, 1)`. -/
 theorem ent_gibbs {q a : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (ha0 : 0 < a) (ha1 : a < 1) :
     (1 - q) * log a + q * log (1 - a) ≤ q * log q + (1 - q) * log (1 - q) := by
-  have h1 := ent_mul_log_le (sub_nonneg.2 hq1) ha0
-  have h2 := ent_mul_log_le hq0 (sub_pos.2 ha1)
+  have h1 := Real.sub_le_mul_log_sub (sub_nonneg.2 hq1) ha0
+  have h2 := Real.sub_le_mul_log_sub hq0 (sub_pos.2 ha1)
   linarith
 
 end Kane2017
